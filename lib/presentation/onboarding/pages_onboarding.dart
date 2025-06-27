@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/resources/assets_manger/assets_manger.dart';
+import '../../core/resources/routes/route_manger.dart';
 import 'onboarding_screen.dart';
 import 'onbording_model.dart';
 
@@ -41,7 +42,9 @@ class PagesOnboarding extends StatelessWidget {
           backgroundImage: AssetsManger.onboardingMovie5,
         ),
       ],
-      onDone: () {},
+      onDone: () {
+        Navigator.pushNamed(context, RouteManger.signIn);
+      },
     );
   }
 }
