@@ -1,6 +1,8 @@
-import 'package:flutter/cupertino.dart';
-import 'package:movie_app/movie_app.dart';
+import 'package:flutter/material.dart';
+
+import 'movie_app.dart';
 
 void main() {
-  runApp(MovieApp());
+  runApp(const MovieApp());
 }
+
