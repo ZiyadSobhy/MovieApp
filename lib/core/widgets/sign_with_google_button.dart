@@ -14,7 +14,7 @@ class SignWithGoogleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: ColorManger.yellow,
+        backgroundColor: ColorManager.yellow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0.r),
         ),

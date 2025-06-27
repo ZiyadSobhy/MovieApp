@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/resources/assets_manger/assets_manger.dart';
-import '../../core/resources/routes/route_manger.dart';
+import '../../core/routes/route_manger.dart';
 import 'onboarding_screen.dart';
 import 'onbording_model.dart';
 

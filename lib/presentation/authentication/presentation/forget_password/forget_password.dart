@@ -35,21 +35,21 @@ class _ForgetPasswordState extends State<ForgetPassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorManger.black,
+      backgroundColor: ColorManager.black,
       appBar: AppBar(
-        backgroundColor: ColorManger.black,
-        foregroundColor: ColorManger.yellow,
+        backgroundColor: ColorManager.black,
+        foregroundColor: ColorManager.yellow,
         centerTitle: true,
         title: Text(
           'Forget Password',
           style: TextStyle(
-            color: ColorManger.yellow,
+            color: ColorManager.yellow,
             fontSize: 20.0.sp,
             fontWeight: FontWeight.w400,
           ),
         ),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: ColorManger.yellow),
+          icon: Icon(Icons.arrow_back, color: ColorManager.yellow),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),

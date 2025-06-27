@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movie_app/presentation/main_layout/main_layout.dart';
 
 import '../../../presentation/authentication/presentation/forget_password/forget_password.dart';
 import '../../../presentation/authentication/presentation/sign_in/sign_in.dart';
@@ -12,6 +13,7 @@ class RouteManger {
   static const String signIn = '/signIn';
   static const String signUp = '/signUp';
   static const String forgetPassword = '/forgetPassword';
+  static const String mainLayout = '/mainLayout';
 
   static Route<dynamic> router(RouteSettings settings) {
     switch (settings.name) {
@@ -25,6 +27,8 @@ class RouteManger {
         return MaterialPageRoute(builder: (_) => SignUp());
       case forgetPassword:
         return MaterialPageRoute(builder: (_) => ForgetPassword());
+      case mainLayout:
+        return MaterialPageRoute(builder: (_) => MainLayout());
 
       default:
         return MaterialPageRoute(

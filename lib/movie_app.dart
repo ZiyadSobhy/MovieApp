@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'core/resources/routes/route_manger.dart';
+import 'core/routes/route_manger.dart';
 
 class MovieApp extends StatelessWidget {
   const MovieApp({super.key});
@@ -15,7 +15,7 @@ class MovieApp extends StatelessWidget {
           (context, child) => MaterialApp(
             debugShowCheckedModeBanner: false,
             onGenerateRoute: RouteManger.router,
-            initialRoute: RouteManger.pagesOnboarding,
+            initialRoute: RouteManger.mainLayout,
           ),
     );
   }

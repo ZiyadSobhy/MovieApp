@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/resources/assets_manger/assets_manger.dart';
 import '../../core/resources/color_manger/color_manger.dart';
-import '../../core/resources/routes/route_manger.dart';
+import '../../core/routes/route_manger.dart';
 
 class FirstOnboardingScreen extends StatelessWidget {
   const FirstOnboardingScreen({super.key});
@@ -10,7 +10,7 @@ class FirstOnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorManger.black,
+      backgroundColor: ColorManager.black,
       body: Stack(
         children: [
           Positioned.fill(
@@ -35,7 +35,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: ColorManger.white,
+                        color: ColorManager.white,
                         fontSize: 30,
                         fontWeight: FontWeight.w600,
                         shadows: [
@@ -55,7 +55,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 20,
-                        color: ColorManger.white,
+                        color: ColorManager.white,
                         fontWeight: FontWeight.w400,
                         shadows: [
                           Shadow(
@@ -75,7 +75,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: ColorManger.yellow,
+                        backgroundColor: ColorManager.yellow,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 24,
                           vertical: 12,
@@ -87,7 +87,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                       child: const Text(
                         'Get Started',
                         style: TextStyle(
-                          color: ColorManger.black,
+                          color: ColorManager.black,
                           fontSize: 20.0,
                           fontWeight: FontWeight.w600,
                         ),

@@ -4,7 +4,7 @@ import 'package:movie_app/core/extension/text_ex.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 import '../../../../core/resources/color_manger/color_manger.dart';
-import '../../../../core/resources/routes/route_manger.dart';
+import '../../../../core/routes/route_manger.dart';
 import '../../../../core/widgets/custom_elevated_button.dart';
 import '../../../../core/widgets/custom_text_button.dart';
 import '../../../../core/widgets/custom_text_formed_field.dart';
@@ -42,7 +42,7 @@ class _SignInState extends State<SignIn> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorManger.black,
+      backgroundColor: ColorManager.black,
       body: SafeArea(
         child: Padding(
           padding: REdgeInsets.all(16.0),
@@ -130,7 +130,7 @@ class _SignInState extends State<SignIn> {
                       Text(
                         'Don\'t have an account ?',
                         style: TextStyle(
-                          color: ColorManger.white,
+                          color: ColorManager.white,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w400,
                         ),
@@ -149,7 +149,7 @@ class _SignInState extends State<SignIn> {
                     children: [
                       Expanded(
                         child: Divider(
-                          color: ColorManger.yellow,
+                          color: ColorManager.yellow,
                           thickness: 1.0,
                           indent: 8.0.w,
                           endIndent: 8.0.w,
@@ -160,7 +160,7 @@ class _SignInState extends State<SignIn> {
                         child: Text(
                           'OR',
                           style: TextStyle(
-                            color: ColorManger.yellow,
+                            color: ColorManager.yellow,
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w400,
                           ),
@@ -168,7 +168,7 @@ class _SignInState extends State<SignIn> {
                       ),
                       Expanded(
                         child: Divider(
-                          color: ColorManger.yellow,
+                          color: ColorManager.yellow,
                           thickness: 1.0,
                           indent: 8.0.w,
                           endIndent: 8.0.w,

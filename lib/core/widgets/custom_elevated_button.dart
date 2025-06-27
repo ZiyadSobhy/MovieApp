@@ -17,7 +17,7 @@ class CustomElevatedButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: ColorManger.yellow,
+        backgroundColor: ColorManager.yellow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0.r),
         ),
@@ -27,7 +27,7 @@ class CustomElevatedButton extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          color: ColorManger.black,
+          color: ColorManager.black,
           fontSize: 20.0.sp,
           fontWeight: FontWeight.w400,
         ),

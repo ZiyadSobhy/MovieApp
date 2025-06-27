@@ -5,7 +5,7 @@ import 'package:movie_app/core/extension/text_ex.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 import '../../../../core/resources/color_manger/color_manger.dart';
-import '../../../../core/resources/routes/route_manger.dart';
+import '../../../../core/routes/route_manger.dart';
 import '../../../../core/widgets/custom_elevated_button.dart';
 import '../../../../core/widgets/custom_text_button.dart';
 import '../../../../core/widgets/custom_text_formed_field.dart';
@@ -64,10 +64,10 @@ class _SignUpState extends State<SignUp> {
           ),
         ),
         centerTitle: true,
-        foregroundColor: ColorManger.yellow,
-        backgroundColor: ColorManger.black,
+        foregroundColor: ColorManager.yellow,
+        backgroundColor: ColorManager.black,
       ),
-      backgroundColor: ColorManger.black,
+      backgroundColor: ColorManager.black,
       body: SingleChildScrollView(
         child: Padding(
           padding: REdgeInsets.all(16.0),
@@ -203,7 +203,7 @@ class _SignUpState extends State<SignUp> {
                   Text(
                     'Already have an account ?',
                     style: TextStyle(
-                      color: ColorManger.white,
+                      color: ColorManager.white,
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w400,
                     ),

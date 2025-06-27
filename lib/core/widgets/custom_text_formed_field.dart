@@ -25,7 +25,7 @@ class CustomTextFormedField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       style: TextStyle(
-        color: ColorManger.white,
+        color: ColorManager.white,
         fontSize: 20.sp,
         fontWeight: FontWeight.w500,
       ),
@@ -34,33 +34,33 @@ class CustomTextFormedField extends StatelessWidget {
       validator: validator,
       decoration: InputDecoration(
         filled: true,
-        fillColor: ColorManger.grey,
+        fillColor: ColorManager.grey,
         hintText: hintText,
         hintStyle: TextStyle(
-          color: ColorManger.white,
+          color: ColorManager.white,
           fontSize: 16.sp,
           fontWeight: FontWeight.w400,
         ),
         prefixIcon:
             prefixIcon != null
-                ? Icon(prefixIcon, color: ColorManger.white)
+                ? Icon(prefixIcon, color: ColorManager.white)
                 : null,
         suffixIcon: suffixIcon,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
-          borderSide: BorderSide(color: ColorManger.grey),
+          borderSide: BorderSide(color: ColorManager.grey),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.0.r),
-          borderSide: BorderSide(color: ColorManger.grey),
+          borderSide: BorderSide(color: ColorManager.grey),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
-          borderSide: BorderSide(color: ColorManger.red),
+          borderSide: BorderSide(color: ColorManager.red),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.4),
-          borderSide: BorderSide(color: ColorManger.red),
+          borderSide: BorderSide(color: ColorManager.red),
         ),
       ),
     );

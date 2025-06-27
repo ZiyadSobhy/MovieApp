@@ -2,19 +2,45 @@ class AssetsManger {
   static const String base = "assets/images";
   static const String movieLogo = "$base/movie_logo.png";
   static const String moviePoster = "$base/movie_poster.png";
+
   static const String onboardingMovie1 = "$base/onboarding_movie_1.png";
   static const String onboardingMovie2 = "$base/onboarding_movie_2.png";
   static const String onboardingMovie3 = "$base/onboarding_movie_3.png";
   static const String onboardingMovie4 = "$base/onboarding_movie_4.png";
   static const String onboardingMovie5 = "$base/onboarding_movie_5.png";
+
   static const String avatar = "$base/avatar1.png";
   static const String avatar2 = "$base/avatar2.png";
   static const String avatar3 = "$base/avatar3.png";
   static const String forgetPassword = "$base/forgot_password.png";
+
+  static const String war1917MovieCard = "$base/1917_movie_card.png";
+  static const String captainAmericaMovieCard =
+      "$base/captain_america_movie_card.png";
+  static const String carsFightMovieCard = "$base/carsfight_movie_card.png";
+  static const String availableNowCard = "$base/Available Now.png";
+  static const String watchNowCard = "$base/Watch Now.png";
+  static const String blackWidowMovieCard = "$base/black_widow_movie_card.png";
+  static const String theDarkNightMovieCard =
+      "$base/the_dark_night_movie_card.png";
+  static const String doctorWhoMovieCard = "$base/Doctor_Who_Movie_Card.png";
+
+  static const String gradiant = "$base/Gradiant.png";
 }
 
 class SvgsManger {
   static const String base = "assets/svg";
   static const String movieLogo = "$base/movie_logo.svg";
   static const String googleIcon = "$base/icon _google_.svg";
+
+  static const String unselectedHomeTab = "$base/Unselected_home_icon.svg";
+  static const String unselectedSearchTab = "$base/Unselected_search_icon.svg";
+  static const String unselectedBrowseTab = "$base/Unselected_Browse_icon.svg";
+  static const String unselectedProfileTab =
+      "$base/Unselected_profile_icon.svg";
+
+  static const String selectedHomeTab = "$base/Selected_Home_icon.svg";
+  static const String selectedSearchTab = "$base/Selected_Search_icon.svg";
+  static const String selectedBrowseTab = "$base/Selected_Browse_icon.svg";
+  static const String selectedProfileTab = "$base/Selected_profile_icon.svg";
 }

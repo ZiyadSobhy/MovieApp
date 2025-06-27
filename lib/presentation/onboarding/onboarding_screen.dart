@@ -73,8 +73,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 alignment: Alignment.bottomCenter,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: ColorManger.black,
-                    border: Border.all(color: ColorManger.black, width: 1.0),
+                    color: ColorManager.black,
+                    border: Border.all(color: ColorManager.black, width: 1.0),
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(26.0),
                       topRight: Radius.circular(26.0),
@@ -90,7 +90,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           Text(
                             page.title,
                             style: TextStyle(
-                              color: ColorManger.white,
+                              color: ColorManager.white,
                               fontSize: 24.0,
                               fontWeight: FontWeight.w700,
                             ),
@@ -102,7 +102,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           Text(
                             page.description,
                             style: TextStyle(
-                              color: ColorManger.white,
+                              color: ColorManager.white,
                               fontSize: 20.0,
                               fontWeight: FontWeight.w400,
                             ),
@@ -114,7 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ElevatedButton(
                             onPressed: _nextPage,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: ColorManger.yellow,
+                              backgroundColor: ColorManager.yellow,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20.0),
                               ),
@@ -124,7 +124,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     ? Text(
                                       'Finish',
                                       style: TextStyle(
-                                        color: ColorManger.black,
+                                        color: ColorManager.black,
                                         fontSize: 20.0,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -132,7 +132,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     : Text(
                                       'Next',
                                       style: TextStyle(
-                                        color: ColorManger.black,
+                                        color: ColorManager.black,
                                         fontSize: 20.0,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -143,11 +143,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ? ElevatedButton(
                                 onPressed: _previousPage,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: ColorManger.black,
+                                  backgroundColor: ColorManager.black,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(20.0),
                                     side: BorderSide(
-                                      color: ColorManger.yellow,
+                                      color: ColorManager.yellow,
                                       width: 1.0,
                                     ),
                                   ),
@@ -155,7 +155,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 child: Text(
                                   'Back',
                                   style: TextStyle(
-                                    color: ColorManger.yellow,
+                                    color: ColorManager.yellow,
                                     fontSize: 20.0,
                                     fontWeight: FontWeight.w600,
                                   ),
