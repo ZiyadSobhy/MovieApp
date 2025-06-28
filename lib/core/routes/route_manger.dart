@@ -6,6 +6,7 @@ import '../../../presentation/authentication/presentation/sign_in/sign_in.dart';
 import '../../../presentation/authentication/presentation/sign_up/sign_up.dart';
 import '../../../presentation/onboarding/first_onboarding_screen.dart';
 import '../../../presentation/onboarding/pages_onboarding.dart';
+import '../../presentation/main_layout/tabs/profile/edit_profile/edit_profile.dart';
 
 class RouteManger {
   static const String pagesOnboarding = '/pagesOnboarding';
@@ -14,6 +15,7 @@ class RouteManger {
   static const String signUp = '/signUp';
   static const String forgetPassword = '/forgetPassword';
   static const String mainLayout = '/mainLayout';
+  static const String editProfile = '/editProfile';
 
   static Route<dynamic> router(RouteSettings settings) {
     switch (settings.name) {
@@ -29,6 +31,9 @@ class RouteManger {
         return MaterialPageRoute(builder: (_) => ForgetPassword());
       case mainLayout:
         return MaterialPageRoute(builder: (_) => MainLayout());
+      case editProfile:
+        // Assuming you have an EditProfile widget in your project
+        return MaterialPageRoute(builder: (_) => EditProfile());
 
       default:
         return MaterialPageRoute(
