@@ -9,9 +9,16 @@ class AssetsManger {
   static const String onboardingMovie4 = "$base/onboarding_movie_4.png";
   static const String onboardingMovie5 = "$base/onboarding_movie_5.png";
 
-  static const String avatar = "$base/avatar1.png";
+  static const String avatar1 = "$base/avatar1.png";
   static const String avatar2 = "$base/avatar2.png";
   static const String avatar3 = "$base/avatar3.png";
+  static const String avatar4 = "$base/avatar4.png";
+  static const String avatar5 = "$base/avatar5.png";
+  static const String avatar6 = "$base/avatar6.png";
+  static const String avatar7 = "$base/avatar7.png";
+  static const String avatar8 = "$base/avatar8.png";
+  static const String avatar9 = "$base/avatar9.png";
+  static const String avatar10 = "$base/avatar10.png";
   static const String forgetPassword = "$base/forgot_password.png";
 
   static const String war1917MovieCard = "$base/1917_movie_card.png";
