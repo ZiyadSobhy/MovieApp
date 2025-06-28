@@ -19,7 +19,7 @@ class SignUp extends StatefulWidget {
 
 class _SignUpState extends State<SignUp> {
   final avatars = [
-    AssetsManger.avatar,
+    AssetsManger.avatar1,
     AssetsManger.avatar2,
     AssetsManger.avatar3,
   ];
@@ -77,7 +77,7 @@ class _SignUpState extends State<SignUp> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  buildAvatar(AssetsManger.avatar),
+                  buildAvatar(AssetsManger.avatar1),
                   buildAvatar(AssetsManger.avatar2),
                   buildAvatar(AssetsManger.avatar3),
                 ],
