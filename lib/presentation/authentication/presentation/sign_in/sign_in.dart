@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
@@ -123,11 +122,7 @@ class _SignInState extends State<SignIn> {
                     ],
                   ),
                   SizedBox(height: 20.h),
-                  CustomElevatedButton(widgetOfButton: Text('Login',style: GoogleFonts.roboto(
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w400,
-                    color: ColorManager.black,
-                  ),), onPressed: () {}, backgroundColor:ColorManager.yellow , width: 398, height: 56,),
+                  CustomElevatedButton(text: 'Login', onPressed: () {}),
                   SizedBox(height: 20.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

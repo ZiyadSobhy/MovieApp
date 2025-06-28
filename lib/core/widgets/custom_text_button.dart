@@ -8,11 +8,13 @@ class CustomTextButton extends StatelessWidget {
     super.key,
     required this.text,
     required this.onPressed, this.icon,
+    this.color = ColorManager.yellow,
   });
 
   final String text;
   final IconData? icon;
   final void Function() onPressed;
+  final Color color ;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,7 @@ class CustomTextButton extends StatelessWidget {
           Text(
             text,
             style: TextStyle(
-              color: ColorManager.yellow,
+              color: color,
               fontSize: 16.0.sp,
               fontWeight: FontWeight.w400,
             ),
