@@ -122,7 +122,9 @@ class _SignInState extends State<SignIn> {
                     ],
                   ),
                   SizedBox(height: 20.h),
-                  CustomElevatedButton(text: 'Login', onPressed: () {}),
+                  CustomElevatedButton(text: 'Login', onPressed: () {
+                    Navigator.pushNamed(context, RouteManger.mainLayout);
+                  }),
                   SizedBox(height: 20.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
