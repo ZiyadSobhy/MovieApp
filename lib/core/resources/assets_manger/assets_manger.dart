@@ -36,8 +36,7 @@ class AssetsManger {
   static const String browse1 = "$base/browse1.png";
   static const String star = "$base/starImage.png";
   static const String joker = "$base/joker.jpg";
-
-
+  static const String profileImage = "$base/profile_image.png";
 }
 
 class SvgsManger {

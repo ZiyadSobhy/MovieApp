@@ -4,6 +4,7 @@ import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 
 class ThemeManager {
   static final ThemeData light = ThemeData(
+    scaffoldBackgroundColor: ColorManager.black,
     tabBarTheme: TabBarTheme(
       tabAlignment: TabAlignment.start,
       indicatorColor: ColorManager.transparent,

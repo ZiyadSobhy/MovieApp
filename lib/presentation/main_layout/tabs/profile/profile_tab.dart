@@ -38,7 +38,7 @@ class _ProfileTabState extends State<ProfileTab> {
                     Column(
                       children: [
                         Image.asset(
-                          AssetsManger.avatar1,
+                          AssetsManger.avatar,
                           width: 100.w,
                           height: 100.h,
                         ),
