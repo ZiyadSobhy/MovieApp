@@ -123,11 +123,11 @@ class _EditProfileState extends State<EditProfile> {
                   final isSelected = selectedAvatarIndex == index;
                   return InkWell(
                     onTap: () {
-
+                      // ✅ Update both states
                       setState(() {
                         selectedAvatarIndex = index;
                       });
-                      setModalState(() {});
+                      setModalState(() {}); // ✅ this updates the bottom sheet UI
                     },
                     child: Container(
                       decoration: BoxDecoration(

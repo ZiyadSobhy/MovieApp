@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
@@ -59,42 +58,31 @@ class _ForgetPasswordState extends State<ForgetPassword> {
           padding: REdgeInsets.all(16.0),
           child: Form(
             key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Image.asset(AssetsManger.forgetPassword),
-                SizedBox(height: 20.h),
-                CustomTextFormedField(
-                  hintText: 'Email',
-                  obscureText: false,
-                  prefixIcon: Icons.email_rounded,
-                  controller: _emailController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter your email';
-                    }
-                    if (!value.isValidEmail) {
-                      return 'Please enter a valid email';
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 20.h),
-                CustomElevatedButton(
-                  widgetOfButton: Text(
-                    'Verify Email',
-                    style: GoogleFonts.roboto(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w400,
-                      color: ColorManager.black,
-                    ),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Image.asset(AssetsManger.forgetPassword),
+                  SizedBox(height: 20.h),
+                  CustomTextFormedField(
+                    hintText: 'Email',
+                    obscureText: false,
+                    prefixIcon: Icons.email_rounded,
+                    controller: _emailController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your email';
+                      }
+                      if (!value.isValidEmail) {
+                        return 'Please enter a valid email';
+                      }
+                      return null;
+                    },
                   ),
-                  onPressed: () {},
-                  backgroundColor: ColorManager.yellow,
-                  width: 398,
-                  height: 56,
-                ),
-              ],
+                  SizedBox(height: 20.h),
+                  CustomElevatedButton(text: 'Verify Email', onPressed: () {}),
+                ],
+              ),
             ),
           ),
         ),
