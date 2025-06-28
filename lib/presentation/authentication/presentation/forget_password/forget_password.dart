@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
@@ -79,7 +80,20 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                   },
                 ),
                 SizedBox(height: 20.h),
-                CustomElevatedButton(text: 'Verify Email', onPressed: () {}),
+                CustomElevatedButton(
+                  widgetOfButton: Text(
+                    'Verify Email',
+                    style: GoogleFonts.roboto(
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w400,
+                      color: ColorManager.black,
+                    ),
+                  ),
+                  onPressed: () {},
+                  backgroundColor: ColorManager.yellow,
+                  width: 398,
+                  height: 56,
+                ),
               ],
             ),
           ),

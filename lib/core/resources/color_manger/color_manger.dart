@@ -9,4 +9,7 @@ class ColorManager {
   static const Color red = Color(0xFFE82626);
   static const Color transparent = Colors.transparent;
   static const Color black54 = Colors.black54;
+  static const Color black87 = Colors.black87;
+  static const Color white10 = Colors.white10;
+
 }

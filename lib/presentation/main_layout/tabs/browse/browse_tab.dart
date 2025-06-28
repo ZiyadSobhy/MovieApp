@@ -56,7 +56,7 @@ class _BrowseTabState extends State<BrowseTab> {
             return BrowseWidget(imageOne: ConstantManager.imagesOfBrowse[index], imageTwo: ConstantManager.imagesOfBrowse[++index],);
           }, separatorBuilder: (context,index){
            return Divider(height: 10,color: ColorManager.transparent,);
-          }, itemCount:ConstantManager.imagesOfBrowse.length,))
+          }, itemCount:ConstantManager.imagesOfBrowse.length-1,))
         ],
       ),
     );

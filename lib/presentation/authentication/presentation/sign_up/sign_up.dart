@@ -190,12 +190,11 @@ class _SignUpState extends State<SignUp> {
                 },
               ),
               SizedBox(height: 20.h),
-              CustomElevatedButton(
-                onPressed: () {
-                  Navigator.pushNamed(context, RouteManger.signIn);
-                },
-                text: 'create account',
-              ),
+              CustomElevatedButton(widgetOfButton: Text('Create Account',style: GoogleFonts.roboto(
+                fontSize: 20.sp,
+                fontWeight: FontWeight.w400,
+                color: ColorManager.black,
+              ),), onPressed: () {}, backgroundColor:ColorManager.yellow , width: 398, height: 56,),
               SizedBox(height: 20.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
