@@ -16,7 +16,7 @@ class MovieApp extends StatelessWidget {
           (context, child) => MaterialApp(
             debugShowCheckedModeBanner: false,
             onGenerateRoute: RouteManger.router,
-            initialRoute: RouteManger.mainLayout,
+            initialRoute: RouteManger.pagesOnboarding,
             themeMode: ThemeMode.light,
             theme: ThemeManager.light,
           ),

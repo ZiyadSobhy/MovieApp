@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/resources/constant_manager/constant_manager.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/browse_widget.dart';
@@ -57,7 +56,7 @@ class _BrowseTabState extends State<BrowseTab> {
             return BrowseWidget(imageOne: ConstantManager.imagesOfBrowse[index], imageTwo: ConstantManager.imagesOfBrowse[++index],);
           }, separatorBuilder: (context,index){
            return Divider(height: 10,color: ColorManager.transparent,);
-          }, itemCount:ConstantManager.imagesOfBrowse.length,))
+          }, itemCount: ConstantManager.imagesOfBrowse.length - 1,))
         ],
       ),
     );
