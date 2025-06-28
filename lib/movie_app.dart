@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie_app/config/theme/theme_manger.dart';
 
 import 'core/routes/route_manger.dart';
 
@@ -16,6 +17,8 @@ class MovieApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             onGenerateRoute: RouteManger.router,
             initialRoute: RouteManger.mainLayout,
+            themeMode: ThemeMode.light,
+            theme: ThemeManager.light,
           ),
     );
   }

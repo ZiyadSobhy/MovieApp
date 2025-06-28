@@ -26,6 +26,11 @@ class AssetsManger {
   static const String doctorWhoMovieCard = "$base/Doctor_Who_Movie_Card.png";
 
   static const String gradiant = "$base/Gradiant.png";
+  static const String browse1 = "$base/browse1.png";
+  static const String star = "$base/starImage.png";
+  static const String joker = "$base/joker.jpg";
+
+
 }
 
 class SvgsManger {
