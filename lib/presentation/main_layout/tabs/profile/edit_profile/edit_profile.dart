@@ -83,7 +83,7 @@ class _EditProfileState extends State<EditProfile> {
                 onPressed: () {
                   Navigator.pushReplacementNamed(
                     context,
-                    RouteManger.forgetPassword,
+                    RouteManger.resetPassword,
                   );
                 },
               ),

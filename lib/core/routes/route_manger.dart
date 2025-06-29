@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/presentation/main_layout/main_layout.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/edit_profile/reset_password.dart';
 
 import '../../../presentation/authentication/presentation/forget_password/forget_password.dart';
 import '../../../presentation/authentication/presentation/sign_in/sign_in.dart';
@@ -16,6 +17,7 @@ class RouteManger {
   static const String forgetPassword = '/forgetPassword';
   static const String mainLayout = '/mainLayout';
   static const String editProfile = '/editProfile';
+  static const String resetPassword='/resetPassword';
 
   static Route<dynamic> router(RouteSettings settings) {
     switch (settings.name) {
@@ -34,6 +36,8 @@ class RouteManger {
       case editProfile:
         // Assuming you have an EditProfile widget in your project
         return MaterialPageRoute(builder: (_) => EditProfile());
+      case resetPassword:
+        return MaterialPageRoute(builder: (_) => ResetPassword());
 
       default:
         return MaterialPageRoute(
