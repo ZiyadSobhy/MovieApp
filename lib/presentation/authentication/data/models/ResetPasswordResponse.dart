@@ -1,20 +1,20 @@
-/// message : "Password updated successfully"
-
 class ResetPasswordResponse {
-  ResetPasswordResponse({this.statusCode, this.message});
+  final String? message;
+  final String? statusCode;
 
-  ResetPasswordResponse.fromJson(dynamic json) {
-    message = json['message'];
-    statusCode = json['statusCode'];
+  ResetPasswordResponse({this.message, this.statusCode});
+
+  factory ResetPasswordResponse.fromJson(Map<String, dynamic> json) {
+    return ResetPasswordResponse(
+      message: json['message'],
+      statusCode: json['statusCode']?.toString(),
+    );
   }
 
-  String? message;
-  String? statusCode;
-
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['message'] = message;
-    map['statusCode'] = statusCode;
-    return map;
+    return {
+      'message': message,
+      'statusCode': statusCode,
+    };
   }
 }

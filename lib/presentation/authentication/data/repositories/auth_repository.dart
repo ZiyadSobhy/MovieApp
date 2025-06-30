@@ -10,7 +10,5 @@ abstract class AuthRepository {
 
   Future<LoginResponse> login(LoginRequest loginRequest);
 
-  // Future<ResetPasswordResponse> resetPassword(
-  //   ResetPasswordRequest resetPasswordRequest,
-  // );
+  Future<ResetPasswordResponse> resetPassword(String oldPassword,String newPassword ,String token);
 }

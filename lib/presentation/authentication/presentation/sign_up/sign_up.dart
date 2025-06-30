@@ -95,7 +95,7 @@ class _SignUpState extends State<SignUp> {
                 Navigator.pushNamed(context, RouteManger.signIn);
               },
             );
-          } else if (state is AuthFailure) {
+          } else if (state is RegisterFailure) {
             Navigator.pop(context);
             QuickAlert.show(
               context: context,

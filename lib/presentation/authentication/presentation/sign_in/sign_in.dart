@@ -52,6 +52,7 @@ class _SignInState extends State<SignIn> {
             Navigator.pop(context);
 
             if (state is LoginSuccess) {
+
               QuickAlert.show(
                 context: context,
                 type: QuickAlertType.success,
@@ -62,7 +63,7 @@ class _SignInState extends State<SignIn> {
                   Navigator.pushNamed(context, RouteManger.mainLayout);
                 },
               );
-            } else if (state is AuthFailure) {
+            } else if (state is LoginFailure) {
               QuickAlert.show(
                 context: context,
                 type: QuickAlertType.error,

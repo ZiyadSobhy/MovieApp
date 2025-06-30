@@ -4,9 +4,9 @@ import 'package:movie_app/presentation/authentication/data/models/LoginRequest.d
 import 'package:movie_app/presentation/authentication/data/models/LoginResponse.dart';
 import 'package:movie_app/presentation/authentication/data/models/RegisterRequest.dart';
 import 'package:movie_app/presentation/authentication/data/models/RegisterResponse.dart';
+import 'package:movie_app/presentation/authentication/data/models/ResetPasswordResponse.dart';
 
 class AuthApiRemoteDataSource implements AuthRemoteDataSource {
-  String token = '';
   final Dio _dio = Dio(
     BaseOptions(baseUrl: 'https://route-movie-apis.vercel.app/'),
   );
@@ -55,7 +55,6 @@ class AuthApiRemoteDataSource implements AuthRemoteDataSource {
         data: loginRequest.toJson(),
       );
       if (response.statusCode == 200) {
-        token = response.data;
         return LoginResponse.fromJson(response.data);
       } else {
         throw Exception('Failed to login: ${response.statusMessage}');
@@ -83,15 +82,8 @@ class AuthApiRemoteDataSource implements AuthRemoteDataSource {
     }
   }
 
-
-
-
-}
-
-
-/*
-
-Future<void> resetPassword(
+  @override
+  Future<ResetPasswordResponse> resetPassword(
     String oldPassword,
     String newPassword,
     String token,
@@ -110,7 +102,7 @@ Future<void> resetPassword(
 
       if (response.statusCode == 201) {
         // Password reset was successful
-        return (response.data['message']);
+        return ResetPasswordResponse.fromJson(response.data);
       } else {
         throw Exception('Failed to reset password: ${response.statusMessage}');
       }
@@ -135,5 +127,8 @@ Future<void> resetPassword(
     } catch (e) {
       throw Exception('Unexpected error: $e');
     }
-    }
- */
+  }
+
+
+
+}
