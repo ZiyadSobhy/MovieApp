@@ -4,7 +4,7 @@ import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
-import '../home/widgets/movie_card.dart';
+import '../widgets/movie_card.dart';
 
 class SearchTab extends StatelessWidget {
   const SearchTab({super.key});
@@ -28,7 +28,7 @@ class SearchTab extends StatelessWidget {
             child: Column(
               children: [
                 CustomTextFormedField(
-                  hintText: 'Marvel',
+                  hintText: 'Search for movies and series',
                   obscureText: false,
                   prefixIcon: Icons.search_outlined,
                 ),

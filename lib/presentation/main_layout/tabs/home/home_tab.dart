@@ -3,8 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/widgets/custom_text_button.dart';
-import 'package:movie_app/presentation/main_layout/tabs/home/widgets/movie_card.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/widgets/slider_widget.dart';
+
+import '../widgets/movie_card.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -42,8 +43,9 @@ class HomeTab extends StatelessWidget {
             padding: REdgeInsets.symmetric(vertical: 12),
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) => MovieCard(index: index),
+              itemBuilder: (context, index) => MovieCard(index: index,),
               itemCount: MovieCard.moviePaths.length,
+
             ),
           ),
         ),

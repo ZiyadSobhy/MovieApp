@@ -2,7 +2,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
-import 'package:movie_app/presentation/main_layout/tabs/home/widgets/movie_card.dart';
+
+import '../../widgets/movie_card.dart';
 
 class SliderWidget extends StatefulWidget {
   const SliderWidget({super.key});
@@ -31,7 +32,10 @@ class _SliderWidgetState extends State<SliderWidget> {
           children: [
             Image.asset(AssetsManger.availableNowCard),
             CarouselSlider(
-              items: List.generate(6, (index) => MovieCard(index: index)),
+              items: List.generate(
+                6,
+                (index) => MovieCard(index: index, isCarousel: true),
+              ),
               options: CarouselOptions(
                 height: 348.h,
                 enlargeCenterPage: true,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
-import 'package:movie_app/core/resources/constant_manager/constant_manager.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/browse_widget.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/tab_design.dart';
+
+import '../widgets/movie_card.dart';
 
 class BrowseTab extends StatefulWidget {
   const BrowseTab({super.key});
@@ -15,7 +15,7 @@ class _BrowseTabState extends State<BrowseTab> {
   int selectedTabIndex = 0;
   List<Tab> tabItems = [
     Tab(text: "Action"),
-    Tab(text: "Ahmed"),
+    Tab(text: "Action"),
     Tab(text: "Action"),
     Tab(text: "Action"),
     Tab(text: "Action"),
@@ -54,10 +54,10 @@ class _BrowseTabState extends State<BrowseTab> {
             ),
           ),
           Expanded(flex:11,child: ListView.separated(itemBuilder: (context,index){
-            return BrowseWidget(imageOne: ConstantManager.imagesOfBrowse[index], imageTwo: ConstantManager.imagesOfBrowse[++index],);
+            return BrowseWidget(index1: index, index2: ++index,);
           }, separatorBuilder: (context,index){
            return Divider(height: 10,color: ColorManager.transparent,);
-          }, itemCount:ConstantManager.imagesOfBrowse.length,))
+          }, itemCount: MovieCard.moviePaths.length - 1,))
         ],
       ),
     );
