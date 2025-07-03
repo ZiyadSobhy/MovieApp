@@ -5,10 +5,11 @@ import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_elevated_button.dart';
-import 'package:movie_app/presentation/main_layout/tabs/profile/tabs/history.dart';
-import 'package:movie_app/presentation/main_layout/tabs/profile/tabs/watch_list.dart';
-import 'package:movie_app/presentation/main_layout/tabs/profile/widgets/build_stat_column.dart';
-import 'package:movie_app/presentation/main_layout/tabs/profile/widgets/profile_tabs_switcher.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/tabs/history.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/tabs/watch_list.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/widgets/build_stat_column.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/widgets/profile_tabs_switcher.dart';
+
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key});

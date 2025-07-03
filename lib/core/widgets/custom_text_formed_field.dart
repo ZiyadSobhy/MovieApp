@@ -12,6 +12,7 @@ class CustomTextFormedField extends StatelessWidget {
     this.controller,
     required this.obscureText,
     this.validator,
+    this.onChanged
   });
 
   final String hintText;
@@ -20,6 +21,8 @@ class CustomTextFormedField extends StatelessWidget {
   final TextEditingController? controller;
   final bool obscureText;
   final String? Function(String?)? validator;
+  final Function(String)? onChanged;
+
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +35,7 @@ class CustomTextFormedField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       validator: validator,
+      onChanged: onChanged,
       decoration: InputDecoration(
         filled: true,
         fillColor: ColorManager.grey,

@@ -6,8 +6,9 @@ import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import '../../../../../core/resources/assets_manger/assets_manger.dart';
 
 class BuildElementOfBrowse extends StatelessWidget {
-  const BuildElementOfBrowse({super.key, required this.image});
+  const BuildElementOfBrowse({super.key, required this.image, required this.rate});
   final String image;
+  final String rate;
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -17,7 +18,7 @@ class BuildElementOfBrowse extends StatelessWidget {
           width: 190.w,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
+            image: DecorationImage(image: NetworkImage(image), fit: BoxFit.cover),
           ),
         ),
         Positioned(
@@ -34,7 +35,7 @@ class BuildElementOfBrowse extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Text(
-                  "7.7",
+                  rate,
                   style: GoogleFonts.roboto(
                     fontSize: 16,
                     fontWeight: FontWeight.w400,

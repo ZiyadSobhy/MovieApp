@@ -11,7 +11,8 @@ import 'package:movie_app/presentation/authentication/data/data_sources/local/au
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 
-import '../../../../authentication/domain/viewmodel/view_model.dart';
+import '../../../../../authentication/domain/viewmodel/view_model.dart';
+
 
 class ResetPassword extends StatefulWidget {
   const ResetPassword({super.key});

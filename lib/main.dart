@@ -6,6 +6,18 @@ import 'package:movie_app/presentation/authentication/data/data_sources/remote/a
 import 'package:movie_app/presentation/authentication/data/repositories/auth_repository_impl.dart';
 import 'package:movie_app/presentation/authentication/domain/usecases/auth_usecase.dart';
 import 'package:movie_app/presentation/authentication/domain/viewmodel/view_model.dart';
+import 'package:movie_app/presentation/main_layout/tabs/browse/data/data_sources/remote/movie_api_data_source.dart';
+import 'package:movie_app/presentation/main_layout/tabs/browse/data/repositories/movie_repository_imp.dart';
+import 'package:movie_app/presentation/main_layout/tabs/browse/domain/usecases/movie_usecase.dart';
+import 'package:movie_app/presentation/main_layout/tabs/browse/presentation/viewmodel/view_model.dart';
+import 'package:movie_app/presentation/main_layout/tabs/home/data/data_source/movie_action_api_data_source.dart';
+import 'package:movie_app/presentation/main_layout/tabs/home/data/repositories/movie_action_repositories_imp.dart';
+import 'package:movie_app/presentation/main_layout/tabs/home/domain/use_case/movie_action_usecase.dart';
+import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
+import 'package:movie_app/presentation/main_layout/tabs/search/data/data_source/movie_api_search_data_source.dart';
+import 'package:movie_app/presentation/main_layout/tabs/search/data/repositories/movie_search_repositories_imp/movie_search_repositories_imp.dart';
+import 'package:movie_app/presentation/main_layout/tabs/search/domain/usecases/movie_search_usecase.dart';
+import 'package:movie_app/presentation/main_layout/tabs/search/presentation/viewmodel/search_viewmodel.dart';
 
 import 'movie_app.dart';
 
@@ -14,16 +26,51 @@ void main() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   runApp(
-    BlocProvider(
-      create:
-          (context) => AuthCubit(
-            AuthUSeCase(
-              repository: AuthRepositoryImpl(
-                AuthShardPrefsDataSource(),
-                authRemoteDataSource: AuthApiRemoteDataSource(),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create:
+              (context) => AuthCubit(
+                AuthUSeCase(
+                  repository: AuthRepositoryImpl(
+                    AuthShardPrefsDataSource(),
+                    authRemoteDataSource: AuthApiRemoteDataSource(),
+                  ),
+                ),
               ),
-            ),
-          ),
+          child: const MovieApp(),
+        ),
+        BlocProvider(
+          create:
+              (context) => MovieCubit(
+                MovieUseCase(
+                  movieRepository: MovieRepositoryImp(
+                    movieRemoteDataSource: MovieApiDataSource(),
+                  ),
+                ),
+              ),
+        ),
+        BlocProvider(
+          create:
+              (context) => SearchCubit(
+                MovieSearchUseCase(
+                  movieSearchRepositories: MovieSearchRepositoriesImp(
+                    movieRemoteSearchDataSource: MovieApiSearchDataSource(),
+                  ),
+                ),
+              ),
+        ),
+        BlocProvider(
+          create:
+              (context) => ActionMoviesCubit(
+                GetActionMoviesUseCase(
+                  repository: MovieActionRepositoriesImp(
+                    movieActionDataSource: MovieActionApiDataSource(),
+                  ),
+                ),
+              ),
+        ),
+      ],
       child: const MovieApp(),
     ),
   );

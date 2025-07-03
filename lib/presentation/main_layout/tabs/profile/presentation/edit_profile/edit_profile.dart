@@ -7,7 +7,8 @@ import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/core/widgets/custom_text_button.dart';
 import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
 
-import '../../../../../core/routes/route_manger.dart';
+import '../../../../../../core/routes/route_manger.dart';
+
 
 class EditProfile extends StatefulWidget {
   EditProfile({super.key});

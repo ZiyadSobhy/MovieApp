@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/browse_tab.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/home_tab.dart';
-import 'package:movie_app/presentation/main_layout/tabs/profile/profile_tab.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/profile_tab.dart';
 import 'package:movie_app/presentation/main_layout/tabs/search/search_tab.dart';
 import 'package:movie_app/presentation/main_layout/tabs/widgets/custom_bottomnavbar.dart';
 

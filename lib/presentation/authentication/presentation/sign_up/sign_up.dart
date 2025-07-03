@@ -48,12 +48,12 @@ class _SignUpState extends State<SignUp> {
 
   @override
   void dispose() {
-    super.dispose();
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     _phoneController.dispose();
+    super.dispose();
   }
 
   @override
@@ -75,6 +75,12 @@ class _SignUpState extends State<SignUp> {
       backgroundColor: ColorManager.black,
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
+          print("🔄 AuthState changed to: ${state.runtimeType}");
+
+          if (Navigator.of(context, rootNavigator: true).canPop()) {
+            Navigator.of(context, rootNavigator: true).pop();
+          }
+
           if (state is AuthLoading) {
             QuickAlert.show(
               context: context,
@@ -84,19 +90,19 @@ class _SignUpState extends State<SignUp> {
               barrierDismissible: false,
             );
           } else if (state is RegisterSuccess) {
-            Navigator.pop(context);
+            print("✅ Register success reached");
+
             QuickAlert.show(
               context: context,
               type: QuickAlertType.success,
               title: 'Success',
               text: 'Account created successfully',
               onConfirmBtnTap: () {
-                Navigator.pop(context);
+                Navigator.of(context, rootNavigator: true).pop(); // close alert
                 Navigator.pushNamed(context, RouteManger.signIn);
               },
             );
           } else if (state is RegisterFailure) {
-            Navigator.pop(context);
             QuickAlert.show(
               context: context,
               type: QuickAlertType.error,
@@ -200,9 +206,6 @@ class _SignUpState extends State<SignUp> {
                         }
                         if (value != _passwordController.text) {
                           return 'Passwords do not match';
-                        }
-                        if (!value.isValidPassword) {
-                          return 'Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one digit, and one special character';
                         }
                         return null;
                       },
