@@ -8,6 +8,7 @@ class MovieDM {
   final List<String> genres;
   final String mediumCoverImage;
   final String largeCoverImage;
+  final String descriptionIntro;
 
   MovieDM({
     required this.id,
@@ -18,20 +19,26 @@ class MovieDM {
     required this.smallCoverImage,
     required this.genres,
     required this.mediumCoverImage,
-    required this.largeCoverImage
+    required this.largeCoverImage,
+    required this.descriptionIntro
   });
 
   factory MovieDM.fromJson(Map<String, dynamic> json) {
     return MovieDM(
-      largeCoverImage: json['large_cover_image'],
-      mediumCoverImage: json['medium_cover_image'],
-      id: json['id'],
+      id:
+          json['id'] is int
+              ? json['id']
+              : int.tryParse(json['id'].toString()) ?? 0,
+
       title: json['title'],
       year: json['year'].toString(),
       rating: (json['rating'] as num).toDouble(),
       language: json['language'],
       smallCoverImage: json['small_cover_image'],
       genres: List<String>.from(json['genres'] ?? []),
+      mediumCoverImage: json['medium_cover_image'],
+      largeCoverImage: json['large_cover_image'],
+      descriptionIntro: json['description_intro'] ?? "",
     );
   }
 }

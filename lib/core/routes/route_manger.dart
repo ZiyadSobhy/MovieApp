@@ -42,8 +42,11 @@ class RouteManger {
 
       case mainLayout:
         return MaterialPageRoute(builder: (_) => MainLayout());
-      case movieDetail :
-        return MaterialPageRoute(builder: (_) => MovieDetails());
+      case movieDetail:
+        final movieId = int.tryParse(settings.arguments.toString()) ?? 0;
+        return MaterialPageRoute(
+          builder: (_) => MovieDetails(movieId: movieId),
+        );
 
 
       case editProfile:

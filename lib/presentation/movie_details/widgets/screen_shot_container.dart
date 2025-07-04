@@ -12,7 +12,7 @@ class ScreenShotContainer extends StatelessWidget {
       width: double.infinity,
       margin: REdgeInsets.all(16),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
-      child: Image.asset(imagePath),
+      child: Image.network(imagePath),
     );
   }
 }

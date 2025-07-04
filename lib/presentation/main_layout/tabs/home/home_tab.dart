@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/widgets/slider_widget.dart';
@@ -34,10 +35,10 @@ class _HomeTabState extends State<HomeTab> {
           return const Center(child: CircularProgressIndicator());
         } else if (state is MovieLoaded) {
           final movies = state.movies;
-
           return Column(
             children: [
-              SliderWidget(movies: movies),
+              SliderWidget(movies: movies,
+              ),
               Container(
                 color: ColorManager.black,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -79,6 +80,11 @@ class _HomeTabState extends State<HomeTab> {
                     itemBuilder: (context, index) {
                       final movie = movies[index];
                       return BuildElementOfBrowse(
+                        onTap: (){
+                          Navigator.pushNamed(context, RouteManger.movieDetail,
+                            arguments: movie.id,
+                          );
+                        },
                         image: movie.largeCoverImage,
                         rate: movie.rating.toString(),
                       );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
+import 'package:movie_app/core/routes/route_manger.dart';
 
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/tab_design.dart';
@@ -85,6 +86,11 @@ class _BrowseTabState extends State<BrowseTab> {
                           return BuildElementOfBrowse(
                             image: movies[index].largeCoverImage,
                             rate: movies[index].rating.toString(),
+                            onTap: (){
+                              Navigator.pushNamed(context, RouteManger.movieDetail,
+                              arguments: movies[index].id,
+                              );
+                            },
                           );
                         },
                       );
