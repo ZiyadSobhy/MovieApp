@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
-import 'package:movie_app/core/routes/route_manger.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 
@@ -12,22 +11,18 @@ class MovieCard extends StatelessWidget {
     this.isCarousel = false,
     required this.rate,
     required this.image,
+    this.onTap,
   });
 
   final String rate;
   final String image;
+  final void Function()? onTap;
   bool isCarousel;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        Navigator.pushNamed(
-          context,
-          RouteManger.movieDetails,
-          arguments: image,
-        );
-      },
+      onTap: onTap,
       child: Stack(
         children: [
           Container(

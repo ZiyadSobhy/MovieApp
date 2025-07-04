@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,8 +15,9 @@ import 'package:movie_app/presentation/movie_details/widgets/custom_genres.dart'
 import 'package:movie_app/presentation/movie_details/widgets/custom_movie_icons.dart';
 import 'package:movie_app/presentation/movie_details/widgets/custom_text_title.dart';
 import 'package:movie_app/presentation/movie_details/widgets/screen_shot_container.dart';
-import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../main_layout/tabs/widgets/movie_card.dart';
 
 class MovieDetails extends StatefulWidget {
   final int movieId;
@@ -263,7 +265,7 @@ class _MovieDetailsState extends State<MovieDetails> {
                       itemCount: suggestions.length,
                       itemBuilder: (context, i) {
                         final m = suggestions[i];
-                        return BuildElementOfBrowse(
+                        return MovieCard(
                           onTap:
                               () => Navigator.pushReplacementNamed(
                             context,

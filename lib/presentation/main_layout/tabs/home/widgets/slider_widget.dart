@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
-import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
+import 'package:movie_app/presentation/main_layout/tabs/widgets/movie_card.dart';
+
 import '../../browse/data/model/ResponseOfMovie.dart';
 
 class SliderWidget extends StatefulWidget {
@@ -52,7 +53,7 @@ class _SliderWidgetState extends State<SliderWidget> {
                       arguments: movie.id,
                     );
                   },
-                  child: BuildElementOfBrowse(
+                  child: MovieCard(
                     image: movie.largeCoverImage,
                     rate: movie.rating.toString(),
                   ),

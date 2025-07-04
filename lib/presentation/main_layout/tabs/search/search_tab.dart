@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
-import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
 import 'package:movie_app/presentation/main_layout/tabs/search/presentation/viewmodel/search_viewmodel.dart';
 
 import '../browse/presentation/viewmodel/view_model.dart';
+import '../widgets/movie_card.dart';
 class SearchTab extends StatelessWidget {
   const SearchTab({super.key});
 
@@ -54,7 +54,7 @@ class SearchTab extends StatelessWidget {
                         itemCount: movies.length,
                         itemBuilder: (context, index) {
                           final movie = movies[index];
-                          return BuildElementOfBrowse(
+                          return MovieCard(
                             onTap: (){
                               Navigator.pushNamed(context, RouteManger.movieDetail,
                               arguments: movie.id

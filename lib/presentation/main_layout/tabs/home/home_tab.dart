@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
-import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
+import 'package:movie_app/core/widgets/custom_text_button.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/widgets/slider_widget.dart';
-import 'package:movie_app/core/resources/color_manger/color_manger.dart';
-import 'package:movie_app/core/widgets/custom_text_button.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../browse/browse_tab.dart';
+import '../widgets/movie_card.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -79,7 +79,7 @@ class _HomeTabState extends State<HomeTab> {
                     itemCount: movies.length,
                     itemBuilder: (context, index) {
                       final movie = movies[index];
-                      return BuildElementOfBrowse(
+                      return MovieCard(
                         onTap: (){
                           Navigator.pushNamed(context, RouteManger.movieDetail,
                             arguments: movie.id,
