@@ -10,4 +10,7 @@ class ConstantManager{
    AssetsManger.browse1,
    AssetsManger.browse1,
  ];
+ static List<int>watchList=[];
+ static List<int>historyList=[];
+
 }

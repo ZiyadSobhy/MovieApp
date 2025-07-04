@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
+import 'package:movie_app/core/resources/constant_manager/constant_manager.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/presentation/movie_details/presentation/viewmodel/movie_detail_viewmodel.dart';
@@ -103,7 +104,19 @@ class _MovieDetailsState extends State<MovieDetails> {
                         top: 30.h,
                         right: 22.w,
                         child: IconButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            if (!ConstantManager.watchList.contains(widget.movieId)) {
+                              ConstantManager.watchList.add(widget.movieId);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('Added to watch list')),
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('Already in watch list')),
+                              );
+                            }
+                            setState(() {});
+                          },
                           icon: SvgPicture.asset(SvgsManger.saveIcon),
                         ),
                       ),
@@ -144,6 +157,11 @@ class _MovieDetailsState extends State<MovieDetails> {
                                 ),
                               );
                             }
+
+                            if (!ConstantManager.historyList.contains(widget.movieId)) {
+                              ConstantManager.historyList.add(widget.movieId);
+                            }
+                            setState(() {});
                           },
 
                           icon: SvgPicture.asset(SvgsManger.playButton),
@@ -215,6 +233,12 @@ class _MovieDetailsState extends State<MovieDetails> {
                         ),
                       );
                     }
+
+                        if (!ConstantManager.historyList.contains(widget.movieId)) {
+                          ConstantManager.historyList.add(widget.movieId);
+                        }
+                        setState(() {});
+
                   },
                   backgroundColor: ColorManager.red,
                   foregroundColor: ColorManager.white,
