@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
-import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
-import 'package:movie_app/presentation/main_layout/tabs/home/widgets/slider_widget.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/widgets/custom_text_button.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
+import 'package:movie_app/presentation/main_layout/tabs/home/widgets/slider_widget.dart';
+import 'package:movie_app/presentation/main_layout/tabs/widgets/movie_card.dart';
 
 import '../browse/browse_tab.dart';
 
@@ -78,7 +78,7 @@ class _HomeTabState extends State<HomeTab> {
                     itemCount: movies.length,
                     itemBuilder: (context, index) {
                       final movie = movies[index];
-                      return BuildElementOfBrowse(
+                      return MovieCard(
                         image: movie.largeCoverImage,
                         rate: movie.rating.toString(),
                       );
@@ -97,7 +97,6 @@ class _HomeTabState extends State<HomeTab> {
           );
         }
 
-        // الحالة الافتراضية
         return const SizedBox.shrink();
       },
     );
