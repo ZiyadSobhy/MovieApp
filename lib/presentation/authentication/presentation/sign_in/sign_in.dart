@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 import 'package:movie_app/presentation/authentication/data/models/LoginRequest.dart';
 import 'package:movie_app/presentation/authentication/domain/viewmodel/view_model.dart';
-import 'package:quickalert/models/quickalert_type.dart';
-import 'package:quickalert/widgets/quickalert_dialog.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 import '../../../../core/resources/color_manger/color_manger.dart';
@@ -49,26 +48,32 @@ class _SignInState extends State<SignIn> {
       body: SafeArea(
         child: BlocListener<AuthCubit, AuthState>(
           listener: (context, state) {
-            Navigator.pop(context);
-
-            if (state is LoginSuccess) {
-
-              QuickAlert.show(
-                context: context,
-                type: QuickAlertType.success,
-                title: 'Login Success',
-                text: 'You have successfully logged in!',
-                onConfirmBtnTap: () {
-                  Navigator.pop(context);
-                  Navigator.pushNamed(context, RouteManger.mainLayout);
-                },
+            if (state is AuthLoading) {
+              Fluttertoast.showToast(
+                msg: "Loading...",
+                toastLength: Toast.LENGTH_SHORT,
+                gravity: ToastGravity.BOTTOM,
+                backgroundColor: Colors.black87,
+                textColor: Colors.white,
               );
+            } else if (state is LoginSuccess) {
+              Fluttertoast.showToast(
+                msg: "Login Successful!",
+                toastLength: Toast.LENGTH_SHORT,
+                gravity: ToastGravity.BOTTOM,
+                backgroundColor: Colors.green,
+                textColor: Colors.white,
+              );
+              Future.delayed(const Duration(seconds: 2), () {
+                Navigator.pushReplacementNamed(context, RouteManger.mainLayout);
+              });
             } else if (state is LoginFailure) {
-              QuickAlert.show(
-                context: context,
-                type: QuickAlertType.error,
-                title: 'Login Failed',
-                text: state.error.replaceFirst('Exception: ', ''),
+              Fluttertoast.showToast(
+                msg: state.error.replaceFirst('Exception: ', ''),
+                toastLength: Toast.LENGTH_LONG,
+                gravity: ToastGravity.BOTTOM,
+                backgroundColor: Colors.red,
+                textColor: Colors.white,
               );
             }
           },
@@ -113,7 +118,7 @@ class _SignInState extends State<SignIn> {
                           return 'Password must be at least 6 characters';
                         }
                         if (!value.isValidPassword) {
-                          return 'Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one digit, and one special character';
+                          return 'Password must be at least 8 characters long, contain uppercase, lowercase, digit and special char';
                         }
                         return null;
                       },
@@ -224,14 +229,6 @@ class _SignInState extends State<SignIn> {
         password: _passwordController.text.trim(),
         email: _emailController.text.trim(),
       ),
-    );
-
-    QuickAlert.show(
-      context: context,
-      type: QuickAlertType.loading,
-      title: 'Loading...',
-      text: 'Please wait...',
-      barrierDismissible: false,
     );
   }
 }

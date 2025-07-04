@@ -100,7 +100,7 @@ class AuthApiRemoteDataSource implements AuthRemoteDataSource {
         ),
       );
 
-      if (response.statusCode == 201) {
+      if (response.statusCode == 200) {
         // Password reset was successful
         return ResetPasswordResponse.fromJson(response.data);
       } else {

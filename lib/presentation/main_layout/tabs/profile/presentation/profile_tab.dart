@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
@@ -7,9 +8,10 @@ import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/tabs/history.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/tabs/watch_list.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/viewmodel/profile_viewmodel.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/widgets/build_stat_column.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/widgets/profile_tabs_switcher.dart';
-
+import '../../../../authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key});
@@ -20,6 +22,21 @@ class ProfileTab extends StatefulWidget {
 
 class _ProfileTabState extends State<ProfileTab> {
   int selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    fetchUserProfile();
+  }
+
+  void fetchUserProfile() async {
+    final token = await AuthShardPrefsDataSource().getToken();
+    if (token.isNotEmpty) {
+      context.read<ProfileCubit>().fetchProfile(token);
+    } else {
+      debugPrint('⚠️ Token is empty');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,25 +53,58 @@ class _ProfileTabState extends State<ProfileTab> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Column(
-                      children: [
-                        Image.asset(
-                          AssetsManger.avatar1,
-                          width: 100.w,
-                          height: 100.h,
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          'John Doe',
-                          style: GoogleFonts.roboto(
-                            fontSize: 20.sp,
-                            fontWeight: FontWeight.w500,
-                            color: ColorManager.white,
-                          ),
-                        ),
-                      ],
-                    ),
+                    BlocBuilder<ProfileCubit, ProfileState>(
+                      builder: (context, state) {
+                        if (state is ProfileLoading) {
+                          return const CircularProgressIndicator();
+                        } else if (state is ProfileLoaded && state.profile.data != null) {
+                          final user = state.profile.data!;
+                          final avatarList = [
+                            AssetsManger.avatar1,
+                            AssetsManger.avatar2,
+                            AssetsManger.avatar3,
+                            AssetsManger.avatar4,
+                            AssetsManger.avatar5,
+                            AssetsManger.avatar6,
+                            AssetsManger.avatar7,
+                            AssetsManger.avatar8,
+                            AssetsManger.avatar9,
+                            AssetsManger.avatar10,
+                          ];
+                          final avatarId = (user.avaterId ?? 1).clamp(1, avatarList.length);
+                          final avatarPath = avatarList[avatarId - 1];
 
+                          return Column(
+                            children: [
+                              Image.asset(
+                                avatarPath,
+                                width: 100.w,
+                                height: 100.h,
+                              ),
+                              SizedBox(height: 8.h),
+                              Text(
+                                user.name?.isNotEmpty == true ? user.name! : 'No Name',
+                                style: GoogleFonts.roboto(
+                                  fontSize: 20.sp,
+                                  fontWeight: FontWeight.w500,
+                                  color: ColorManager.white,
+                                ),
+                              ),
+                            ],
+                          );
+                        } else if (state is ProfileError) {
+                          return Text(
+                            'Error: ${state.message}',
+                            style: TextStyle(color: Colors.red),
+                          );
+                        } else {
+                          return Text(
+                            'Loading...',
+                            style: TextStyle(color: Colors.white),
+                          );
+                        }
+                      },
+                    ),
                     Expanded(
                       child: BuildStatColumn(
                         value: 10,
@@ -74,20 +124,31 @@ class _ProfileTabState extends State<ProfileTab> {
                     flex: 2,
                     child: CustomElevatedButton(
                       text: 'Edit Profile',
-                      onPressed: () {
+                      onPressed: () async {
+                        final state = context.read<ProfileCubit>().state;
+                        if (state is ProfileLoaded && state.profile.data != null) {
+                          final result = await Navigator.pushNamed(
+                            context,
+                            RouteManger.editProfile,
+                            arguments: state.profile.data!,
+                          );
 
-                        Navigator.pushNamed(context, RouteManger.editProfile);
+                          if (result == true) {
+                            fetchUserProfile();
+                          }
+                        }
                       },
                     ),
                   ),
-
                   Expanded(
                     flex: 1,
                     child: Padding(
                       padding: REdgeInsets.all(8.0),
                       child: CustomElevatedButton(
                         text: 'Exit',
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushReplacementNamed(context, RouteManger.signIn);
+                        },
                         backgroundColor: ColorManager.red,
                         foregroundColor: ColorManager.white,
                         icon: Icon(
@@ -101,14 +162,18 @@ class _ProfileTabState extends State<ProfileTab> {
                 ],
               ),
               SizedBox(height: 20.h),
-              ProfileTabsSwitcher(selectedIndex: selectedIndex, onTabSelected:(index) {
-                setState(() {
-                  selectedIndex = index;
-                });
-
-              } ),
+              ProfileTabsSwitcher(
+                selectedIndex: selectedIndex,
+                onTabSelected: (index) {
+                  setState(() {
+                    selectedIndex = index;
+                  });
+                },
+              ),
               SizedBox(height: 20.h),
-              Expanded(child: selectedIndex==0?   WatchList() :History())
+              Expanded(
+                child: selectedIndex == 0 ? WatchList() : History(),
+              ),
             ],
           ),
         ),

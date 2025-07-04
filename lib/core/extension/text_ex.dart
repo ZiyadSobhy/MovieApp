@@ -15,8 +15,10 @@ extension StringEx on String {
     return passwordRegex.hasMatch(this);
   }
 
-  bool isValidEgyptianPhone() {
-    final pattern = r'^(?:\+20|0020|0)?1[0125][0-9]{8}$';
+
+  bool get isValidEgyptianPhone {
+    final pattern = r'^\+201[0125][0-9]{8}$';
     return RegExp(pattern).hasMatch(this);
   }
+
 }

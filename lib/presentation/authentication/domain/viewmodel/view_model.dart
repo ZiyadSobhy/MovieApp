@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/presentation/authentication/data/models/LoginRequest.dart';
 import 'package:movie_app/presentation/authentication/data/models/ResetPasswordResponse.dart';
@@ -43,6 +45,7 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthLoading());
     try {
       final response = await authUSeCase.login(request);
+      log(response.data!);
       emit(LoginSuccess(response.data!));
     } catch (e) {
       emit(LoginFailure(e.toString()));

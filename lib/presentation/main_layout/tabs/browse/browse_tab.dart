@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
-import 'package:movie_app/core/resources/constant_manager/constant_manager.dart';
-import 'package:movie_app/presentation/main_layout/tabs/browse/components/browse_widget.dart';
+
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/components/tab_design.dart';
 import 'package:movie_app/presentation/main_layout/tabs/browse/presentation/viewmodel/view_model.dart';

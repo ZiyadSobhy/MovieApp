@@ -14,6 +14,11 @@ import 'package:movie_app/presentation/main_layout/tabs/home/data/data_source/mo
 import 'package:movie_app/presentation/main_layout/tabs/home/data/repositories/movie_action_repositories_imp.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/domain/use_case/movie_action_usecase.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/data/data_sources/remote/profile_remote_api_data_source.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/data/data_sources/remote/profile_remote_data_source.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/data/repositories/profile_repositories_imp.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/domain/usecases/profile_usecase.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/viewmodel/profile_viewmodel.dart';
 import 'package:movie_app/presentation/main_layout/tabs/search/data/data_source/movie_api_search_data_source.dart';
 import 'package:movie_app/presentation/main_layout/tabs/search/data/repositories/movie_search_repositories_imp/movie_search_repositories_imp.dart';
 import 'package:movie_app/presentation/main_layout/tabs/search/domain/usecases/movie_search_usecase.dart';
@@ -66,6 +71,16 @@ void main() async {
                 GetActionMoviesUseCase(
                   repository: MovieActionRepositoriesImp(
                     movieActionDataSource: MovieActionApiDataSource(),
+                  ),
+                ),
+              ),
+        ),
+        BlocProvider(
+          create:
+              (context) => ProfileCubit(
+                ProfileUseCase(
+                  profileRepositories: ProfileRepositoriesImp(
+                    profileRemoteDataSource: ProfileRemoteApiDataSource(),
                   ),
                 ),
               ),

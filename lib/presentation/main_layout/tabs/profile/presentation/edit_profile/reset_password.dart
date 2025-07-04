@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
@@ -8,11 +9,8 @@ import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
 import 'package:movie_app/presentation/authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
-import 'package:quickalert/models/quickalert_type.dart';
-import 'package:quickalert/widgets/quickalert_dialog.dart';
 
 import '../../../../../authentication/domain/viewmodel/view_model.dart';
-
 
 class ResetPassword extends StatefulWidget {
   const ResetPassword({super.key});
@@ -51,6 +49,18 @@ class _ResetPasswordState extends State<ResetPassword> {
     super.dispose();
   }
 
+  void _showToast(String message, {bool isError = false}) {
+    Fluttertoast.showToast(
+      msg: message,
+      toastLength: Toast.LENGTH_LONG,
+      gravity: ToastGravity.BOTTOM,
+
+      backgroundColor: isError ? Colors.red : Colors.green,
+      textColor: Colors.white,
+      fontSize: 16.0,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -72,29 +82,16 @@ class _ResetPasswordState extends State<ResetPassword> {
         child: BlocListener<AuthCubit, AuthState>(
           listener: (context, state) async {
             if (!mounted) return;
-            Navigator.pop(context); // Close loading
 
-            await Future.delayed(const Duration(milliseconds: 100));
-            if (!mounted) return;
-
-            if (state is ResetPasswordSuccess) {
-              QuickAlert.show(
-                context: context,
-                type: QuickAlertType.success,
-                title: 'Success',
-                text: state.response.message ?? 'Password has been reset successfully!',
-                onConfirmBtnTap: () {
-                  Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, RouteManger.signIn);// Close alert
-                },
-              );
+            if (state is AuthLoading) {
+              _showToast('Loading...', isError: false);
+            } else if (state is ResetPasswordSuccess) {
+              _showToast(state.response.message ?? 'Password has been reset successfully!');
+              await Future.delayed(const Duration(seconds: 2));
+              if (!mounted) return;
+              Navigator.pop(context);
             } else if (state is ResetPasswordFailure) {
-              QuickAlert.show(
-                context: context,
-                type: QuickAlertType.error,
-                title: 'Failed',
-                text: state.error.replaceFirst('Exception: ', ''),
-              );
+              _showToast(state.error.replaceFirst('Exception: ', ''), isError: true);
             }
           },
           child: Padding(
@@ -109,9 +106,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                     obscureText: _obscureTextOld,
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureTextOld
-                            ? Icons.visibility_off_rounded
-                            : Icons.visibility_rounded,
+                        _obscureTextOld ? Icons.visibility_off_rounded : Icons.visibility_rounded,
                         color: Colors.white,
                       ),
                       onPressed: () {
@@ -140,9 +135,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                     obscureText: _obscureTextNew,
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureTextNew
-                            ? Icons.visibility_off_rounded
-                            : Icons.visibility_rounded,
+                        _obscureTextNew ? Icons.visibility_off_rounded : Icons.visibility_rounded,
                         color: Colors.white,
                       ),
                       onPressed: () {
@@ -185,13 +178,7 @@ class _ResetPasswordState extends State<ResetPassword> {
     if (!_formKey.currentState!.validate()) return;
 
     if (token == null) {
-      if (!mounted) return;
-      QuickAlert.show(
-        context: context,
-        type: QuickAlertType.error,
-        title: 'Error',
-        text: 'Token not ready. Try again shortly.',
-      );
+      _showToast('Token not ready. Try again shortly.', isError: true);
       return;
     }
 
@@ -199,17 +186,6 @@ class _ResetPasswordState extends State<ResetPassword> {
       _oldPasswordController.text.trim(),
       _newPasswordController.text.trim(),
       token!,
-    );
-
-    await Future.delayed(const Duration(milliseconds: 100));
-    if (!mounted) return;
-
-    QuickAlert.show(
-      context: context,
-      type: QuickAlertType.loading,
-      title: 'Loading...',
-      text: 'Please wait...',
-      barrierDismissible: false,
     );
   }
 }
