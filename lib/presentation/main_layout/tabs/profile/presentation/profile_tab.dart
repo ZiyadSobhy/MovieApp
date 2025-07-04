@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
+import 'package:movie_app/core/resources/constant_manager/constant_manager.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/tabs/history.dart';
@@ -22,11 +23,19 @@ class ProfileTab extends StatefulWidget {
 
 class _ProfileTabState extends State<ProfileTab> {
   int selectedIndex = 0;
+  final int _movieWatch= ConstantManager.watchList.length;
+  final int _history=ConstantManager.historyList.length;
 
   @override
   void initState() {
     super.initState();
     fetchUserProfile();
+  }
+  @override
+  void didChangeDependencies() {
+    // TODO: implement didChangeDependencies
+    super.didChangeDependencies();
+
   }
 
   void fetchUserProfile() async {
@@ -107,12 +116,12 @@ class _ProfileTabState extends State<ProfileTab> {
                     ),
                     Expanded(
                       child: BuildStatColumn(
-                        value: 10,
+                        value: _movieWatch,
                         label: 'Movies Watched',
                       ),
                     ),
                     Expanded(
-                      child: BuildStatColumn(value: 12, label: 'History'),
+                      child: BuildStatColumn(value: _history, label: 'History'),
                     ),
                   ],
                 ),

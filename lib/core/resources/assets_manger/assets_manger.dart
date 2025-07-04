@@ -20,6 +20,10 @@ class AssetsManger {
   static const String avatar9 = "$base/avatar9.png";
   static const String avatar10 = "$base/avatar10.png";
 
+  static const String emptyMovieList = "$base/Empty_Movie_List.png";
+
+  static const String selectedMovieIcon = "$base/selected_movie_icon.svg";
+
   static const String forgetPassword = "$base/forgot_password.png";
 
   static const String cast1 = "$base/CAST1.png";
@@ -62,6 +66,8 @@ class SvgsManger {
   static const String clockIcon = "$base/clock_icon.svg";
   static const String heartIcon = "$base/heart_icon.svg";
   static const String starIcon = "$base/star.svg";
+
+  static const String selectedMovieIcon = "$base/selected_movie_icon.svg";
 
   static const String unselectedHomeTab = "$base/Unselected_home_icon.svg";
   static const String unselectedSearchTab = "$base/Unselected_search_icon.svg";

@@ -1,7 +1,3 @@
-/// status : "ok"
-/// status_message : "Query was successful"
-/// data : {"movie":{"id":15,"url":"https://yts.mx/movies/16-blocks-2006","imdb_code":"tt0450232","title":"16 Blocks","title_english":"16 Blocks","title_long":"16 Blocks (2006)","slug":"16-blocks-2006","year":2006,"rating":6.6,"runtime":102,"genres":["Action","Crime","Drama","Thriller"],"like_count":51,"description_intro":"\"All they had to do was get across town.\" For aging NYPD detective Jack Mosley, this should've been his last assignment before a well-deserved retirement. The job was simple: transport Edward \"Eddie\" Bunker, a reluctant African-American witness, all the way to the New York State Supreme Court Building 16 blocks from the police department. Until it wasn't. Now Jack and Eddie are on the run from a group of corrupt and dirty cops, led by officer Frank Nugent, who will do anything in their power to stop them from reaching the Supreme Court. It's a race against time that may cost Jack everything he's devoted his job to.—jesusblack-91294","description_full":"\"All they had to do was get across town.\" For aging NYPD detective Jack Mosley, this should've been his last assignment before a well-deserved retirement. The job was simple: transport Edward \"Eddie\" Bunker, a reluctant African-American witness, all the way to the New York State Supreme Court Building 16 blocks from the police department. Until it wasn't. Now Jack and Eddie are on the run from a group of corrupt and dirty cops, led by officer Frank Nugent, who will do anything in their power to stop them from reaching the Supreme Court. It's a race against time that may cost Jack everything he's devoted his job to.—jesusblack-91294","yt_trailer_code":"55nKvGV0APA","language":"en","mpa_rating":"","background_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/background.jpg","background_image_original":"https://yts.mx/assets/images/movies/16_Blocks_2006/background.jpg","small_cover_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/small-cover.jpg","medium_cover_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-cover.jpg","large_cover_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-cover.jpg","medium_screenshot_image1":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot1.jpg","medium_screenshot_image2":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot2.jpg","medium_screenshot_image3":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot3.jpg","large_screenshot_image1":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot1.jpg","large_screenshot_image2":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot2.jpg","large_screenshot_image3":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot3.jpg","cast":[{"name":"Bruce Willis","character_name":"Det. Jack Mosley","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm2467058.jpg","imdb_code":"0000246"},{"name":"David Morse","character_name":"Det. Frank Nugent","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm0557159.jpg","imdb_code":"0001556"},{"name":"Alan Lee","character_name":"Subway Commuter / Pedestrian","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm2265907.jpg","imdb_code":"2265907"},{"name":"Richard Donner","character_name":"Man Holding a Birthday Cake","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm1043415.jpg","imdb_code":"0001149"}],"torrents":[{"url":"https://yts.mx/torrent/download/8619B57A3F39F1B49A1A698EA5400A883928C0A2","hash":"8619B57A3F39F1B49A1A698EA5400A883928C0A2","quality":"720p","type":"bluray","is_repack":"0","video_codec":"x264","bit_depth":"8","audio_channels":"2.0","seeds":6,"peers":0,"size":"702.04 MB","size_bytes":736142295,"date_uploaded":"2015-10-31 20:47:35","date_uploaded_unix":1446320855},{"url":"https://yts.mx/torrent/download/2A4B9A41C92A20A06C8846E66AD9B5BC4B669BC6","hash":"2A4B9A41C92A20A06C8846E66AD9B5BC4B669BC6","quality":"1080p","type":"bluray","is_repack":"0","video_codec":"x264","bit_depth":"8","audio_channels":"2.0","seeds":24,"peers":1,"size":"1.40 GB","size_bytes":1503238554,"date_uploaded":"2015-10-31 20:47:38","date_uploaded_unix":1446320858}],"date_uploaded":"2015-10-31 20:47:35","date_uploaded_unix":1446320855}}
-/// @meta : {"server_time":1751644967,"server_timezone":"CET","api_version":2,"execution_time":"0 ms"}
 
 class MovieDetailResponse {
   MovieDetailResponse({
@@ -34,15 +30,6 @@ class MovieDetailResponse {
 
 }
 
-/// server_time : 1751644967
-/// server_timezone : "CET"
-/// api_version : 2
-/// execution_time : "0 ms"
-
-
-
-/// movie : {"id":15,"url":"https://yts.mx/movies/16-blocks-2006","imdb_code":"tt0450232","title":"16 Blocks","title_english":"16 Blocks","title_long":"16 Blocks (2006)","slug":"16-blocks-2006","year":2006,"rating":6.6,"runtime":102,"genres":["Action","Crime","Drama","Thriller"],"like_count":51,"description_intro":"\"All they had to do was get across town.\" For aging NYPD detective Jack Mosley, this should've been his last assignment before a well-deserved retirement. The job was simple: transport Edward \"Eddie\" Bunker, a reluctant African-American witness, all the way to the New York State Supreme Court Building 16 blocks from the police department. Until it wasn't. Now Jack and Eddie are on the run from a group of corrupt and dirty cops, led by officer Frank Nugent, who will do anything in their power to stop them from reaching the Supreme Court. It's a race against time that may cost Jack everything he's devoted his job to.—jesusblack-91294","description_full":"\"All they had to do was get across town.\" For aging NYPD detective Jack Mosley, this should've been his last assignment before a well-deserved retirement. The job was simple: transport Edward \"Eddie\" Bunker, a reluctant African-American witness, all the way to the New York State Supreme Court Building 16 blocks from the police department. Until it wasn't. Now Jack and Eddie are on the run from a group of corrupt and dirty cops, led by officer Frank Nugent, who will do anything in their power to stop them from reaching the Supreme Court. It's a race against time that may cost Jack everything he's devoted his job to.—jesusblack-91294","yt_trailer_code":"55nKvGV0APA","language":"en","mpa_rating":"","background_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/background.jpg","background_image_original":"https://yts.mx/assets/images/movies/16_Blocks_2006/background.jpg","small_cover_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/small-cover.jpg","medium_cover_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-cover.jpg","large_cover_image":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-cover.jpg","medium_screenshot_image1":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot1.jpg","medium_screenshot_image2":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot2.jpg","medium_screenshot_image3":"https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot3.jpg","large_screenshot_image1":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot1.jpg","large_screenshot_image2":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot2.jpg","large_screenshot_image3":"https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot3.jpg","cast":[{"name":"Bruce Willis","character_name":"Det. Jack Mosley","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm2467058.jpg","imdb_code":"0000246"},{"name":"David Morse","character_name":"Det. Frank Nugent","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm0557159.jpg","imdb_code":"0001556"},{"name":"Alan Lee","character_name":"Subway Commuter / Pedestrian","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm2265907.jpg","imdb_code":"2265907"},{"name":"Richard Donner","character_name":"Man Holding a Birthday Cake","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm1043415.jpg","imdb_code":"0001149"}],"torrents":[{"url":"https://yts.mx/torrent/download/8619B57A3F39F1B49A1A698EA5400A883928C0A2","hash":"8619B57A3F39F1B49A1A698EA5400A883928C0A2","quality":"720p","type":"bluray","is_repack":"0","video_codec":"x264","bit_depth":"8","audio_channels":"2.0","seeds":6,"peers":0,"size":"702.04 MB","size_bytes":736142295,"date_uploaded":"2015-10-31 20:47:35","date_uploaded_unix":1446320855},{"url":"https://yts.mx/torrent/download/2A4B9A41C92A20A06C8846E66AD9B5BC4B669BC6","hash":"2A4B9A41C92A20A06C8846E66AD9B5BC4B669BC6","quality":"1080p","type":"bluray","is_repack":"0","video_codec":"x264","bit_depth":"8","audio_channels":"2.0","seeds":24,"peers":1,"size":"1.40 GB","size_bytes":1503238554,"date_uploaded":"2015-10-31 20:47:38","date_uploaded_unix":1446320858}],"date_uploaded":"2015-10-31 20:47:35","date_uploaded_unix":1446320855}
-
 class Data {
   Data({
     this.movie,});
@@ -61,39 +48,6 @@ class Data {
   }
 
 }
-
-/// id : 15
-/// url : "https://yts.mx/movies/16-blocks-2006"
-/// imdb_code : "tt0450232"
-/// title : "16 Blocks"
-/// title_english : "16 Blocks"
-/// title_long : "16 Blocks (2006)"
-/// slug : "16-blocks-2006"
-/// year : 2006
-/// rating : 6.6
-/// runtime : 102
-/// genres : ["Action","Crime","Drama","Thriller"]
-/// like_count : 51
-/// description_intro : "\"All they had to do was get across town.\" For aging NYPD detective Jack Mosley, this should've been his last assignment before a well-deserved retirement. The job was simple: transport Edward \"Eddie\" Bunker, a reluctant African-American witness, all the way to the New York State Supreme Court Building 16 blocks from the police department. Until it wasn't. Now Jack and Eddie are on the run from a group of corrupt and dirty cops, led by officer Frank Nugent, who will do anything in their power to stop them from reaching the Supreme Court. It's a race against time that may cost Jack everything he's devoted his job to.—jesusblack-91294"
-/// description_full : "\"All they had to do was get across town.\" For aging NYPD detective Jack Mosley, this should've been his last assignment before a well-deserved retirement. The job was simple: transport Edward \"Eddie\" Bunker, a reluctant African-American witness, all the way to the New York State Supreme Court Building 16 blocks from the police department. Until it wasn't. Now Jack and Eddie are on the run from a group of corrupt and dirty cops, led by officer Frank Nugent, who will do anything in their power to stop them from reaching the Supreme Court. It's a race against time that may cost Jack everything he's devoted his job to.—jesusblack-91294"
-/// yt_trailer_code : "55nKvGV0APA"
-/// language : "en"
-/// mpa_rating : ""
-/// background_image : "https://yts.mx/assets/images/movies/16_Blocks_2006/background.jpg"
-/// background_image_original : "https://yts.mx/assets/images/movies/16_Blocks_2006/background.jpg"
-/// small_cover_image : "https://yts.mx/assets/images/movies/16_Blocks_2006/small-cover.jpg"
-/// medium_cover_image : "https://yts.mx/assets/images/movies/16_Blocks_2006/medium-cover.jpg"
-/// large_cover_image : "https://yts.mx/assets/images/movies/16_Blocks_2006/large-cover.jpg"
-/// medium_screenshot_image1 : "https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot1.jpg"
-/// medium_screenshot_image2 : "https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot2.jpg"
-/// medium_screenshot_image3 : "https://yts.mx/assets/images/movies/16_Blocks_2006/medium-screenshot3.jpg"
-/// large_screenshot_image1 : "https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot1.jpg"
-/// large_screenshot_image2 : "https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot2.jpg"
-/// large_screenshot_image3 : "https://yts.mx/assets/images/movies/16_Blocks_2006/large-screenshot3.jpg"
-/// cast : [{"name":"Bruce Willis","character_name":"Det. Jack Mosley","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm2467058.jpg","imdb_code":"0000246"},{"name":"David Morse","character_name":"Det. Frank Nugent","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm0557159.jpg","imdb_code":"0001556"},{"name":"Alan Lee","character_name":"Subway Commuter / Pedestrian","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm2265907.jpg","imdb_code":"2265907"},{"name":"Richard Donner","character_name":"Man Holding a Birthday Cake","url_small_image":"https://yts.mx/assets/images/actors/thumb/nm1043415.jpg","imdb_code":"0001149"}]
-/// torrents : [{"url":"https://yts.mx/torrent/download/8619B57A3F39F1B49A1A698EA5400A883928C0A2","hash":"8619B57A3F39F1B49A1A698EA5400A883928C0A2","quality":"720p","type":"bluray","is_repack":"0","video_codec":"x264","bit_depth":"8","audio_channels":"2.0","seeds":6,"peers":0,"size":"702.04 MB","size_bytes":736142295,"date_uploaded":"2015-10-31 20:47:35","date_uploaded_unix":1446320855},{"url":"https://yts.mx/torrent/download/2A4B9A41C92A20A06C8846E66AD9B5BC4B669BC6","hash":"2A4B9A41C92A20A06C8846E66AD9B5BC4B669BC6","quality":"1080p","type":"bluray","is_repack":"0","video_codec":"x264","bit_depth":"8","audio_channels":"2.0","seeds":24,"peers":1,"size":"1.40 GB","size_bytes":1503238554,"date_uploaded":"2015-10-31 20:47:38","date_uploaded_unix":1446320858}]
-/// date_uploaded : "2015-10-31 20:47:35"
-/// date_uploaded_unix : 1446320855
 
 class Movie {
   Movie({
@@ -250,20 +204,6 @@ class Movie {
 
 }
 
-/// url : "https://yts.mx/torrent/download/8619B57A3F39F1B49A1A698EA5400A883928C0A2"
-/// hash : "8619B57A3F39F1B49A1A698EA5400A883928C0A2"
-/// quality : "720p"
-/// type : "bluray"
-/// is_repack : "0"
-/// video_codec : "x264"
-/// bit_depth : "8"
-/// audio_channels : "2.0"
-/// seeds : 6
-/// peers : 0
-/// size : "702.04 MB"
-/// size_bytes : 736142295
-/// date_uploaded : "2015-10-31 20:47:35"
-/// date_uploaded_unix : 1446320855
 
 class Torrents {
   Torrents({
@@ -333,11 +273,6 @@ class Torrents {
   }
 
 }
-
-/// name : "Bruce Willis"
-/// character_name : "Det. Jack Mosley"
-/// url_small_image : "https://yts.mx/assets/images/actors/thumb/nm2467058.jpg"
-/// imdb_code : "0000246"
 
 class Cast {
   Cast({

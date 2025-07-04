@@ -14,10 +14,54 @@ class BrowseTab extends StatefulWidget {
   State<BrowseTab> createState() => _BrowseTabState();
 }
 
-class _BrowseTabState extends State<BrowseTab> {
+class _BrowseTabState extends State<BrowseTab> with TickerProviderStateMixin {
+  late TabController _tabController;
   int selectedTabIndex = 0;
-  Color selectedBackGroundColor = ColorManager.yellow;
-  bool isSelected = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final cubit = context.read<MovieCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (cubit.genres.isNotEmpty && widget.initialGenre != null) {
+        final index = cubit.genres.indexOf(widget.initialGenre!);
+        if (index != -1) {
+          setState(() {
+            selectedTabIndex = index;
+            _tabController.index = index;
+          });
+          cubit.fetchMoviesByGenre(widget.initialGenre!);
+        } else {
+          cubit.fetchMoviesByGenre(cubit.genres[0]);
+        }
+      } else {
+        cubit.fetchGenres();
+      }
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final cubit = context.read<MovieCubit>();
+    if (cubit.genres.isNotEmpty) {
+      _tabController = TabController(length: cubit.genres.length, vsync: this, initialIndex: selectedTabIndex);
+      _tabController.addListener(() {
+        if (_tabController.indexIsChanging) {
+          setState(() {
+            selectedTabIndex = _tabController.index;
+          });
+          cubit.fetchMoviesByGenre(cubit.genres[selectedTabIndex]);
+        }
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,11 +70,14 @@ class _BrowseTabState extends State<BrowseTab> {
     return BlocBuilder<MovieCubit, MovieState>(
       builder: (context, state) {
         if (state is MovieInitial) {
-          cubit.fetchGenres();
           return const Center(child: CircularProgressIndicator());
         }
 
         final genres = cubit.genres;
+
+        if (genres.isEmpty) {
+          return const Center(child: Text("No genres available"));
+        }
 
         return Container(
           color: ColorManager.black,
@@ -38,32 +85,24 @@ class _BrowseTabState extends State<BrowseTab> {
           height: double.infinity,
           child: Column(
             children: [
-              if (genres.isNotEmpty)
-                Expanded(
-                  flex: 2,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: DefaultTabController(
-                      length: genres.length,
-                      child: TabBar(
-                        dividerColor: ColorManager.transparent,
-                        isScrollable: true,
-                        onTap: (int index) {
-                          selectedTabIndex = index;
-                          cubit.fetchMoviesByGenre(genres[index]);
-                          setState(() {});
-                        },
-                        tabs: [
-                          for (int i = 0; i < genres.length; i++)
-                            TabDesign(
-                              isSelected: selectedTabIndex == i,
-                              tab: Tab(text: genres[i]),
-                            ),
-                        ],
-                      ),
-                    ),
+              Expanded(
+                flex: 2,
+                child: Material(
+                  color: Colors.transparent,
+                  child: TabBar(
+                    controller: _tabController,
+                    dividerColor: Colors.transparent,
+                    isScrollable: true,
+                    tabs: [
+                      for (int i = 0; i < genres.length; i++)
+                        TabDesign(
+                          isSelected: selectedTabIndex == i,
+                          tab: Tab(text: genres[i]),
+                        ),
+                    ],
                   ),
                 ),
+              ),
               Expanded(
                 flex: 11,
                 child: Builder(
@@ -74,7 +113,7 @@ class _BrowseTabState extends State<BrowseTab> {
                       final movies = state.movies;
                       return GridView.builder(
                         padding: const EdgeInsets.all(8),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
@@ -85,9 +124,11 @@ class _BrowseTabState extends State<BrowseTab> {
                           return MovieCard(
                             image: movies[index].largeCoverImage,
                             rate: movies[index].rating.toString(),
-                            onTap: (){
-                              Navigator.pushNamed(context, RouteManger.movieDetail,
-                              arguments: movies[index].id,
+                            onTap: () {
+                              Navigator.pushNamed(
+                                context,
+                                RouteManger.movieDetail,
+                                arguments: movies[index].id,
                               );
                             },
                           );

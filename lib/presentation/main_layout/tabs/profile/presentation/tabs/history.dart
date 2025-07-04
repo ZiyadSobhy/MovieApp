@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/presentation/movie_details/presentation/viewmodel/movie_detail_viewmodel.dart';
+
 import '../../../../../../core/resources/constant_manager/constant_manager.dart';
 import '../../../../../movie_details/data/model/MovieDetailResponse.dart';
 
@@ -43,6 +45,7 @@ class _HistoryState extends State<History> {
   void removeFromHistoryList(int id) {
     setState(() {
       ConstantManager.historyList.remove(id);
+
       movieMap.remove(id);
     });
   }
@@ -52,13 +55,8 @@ class _HistoryState extends State<History> {
     return Scaffold(
       backgroundColor: ColorManager.black,
       body: movieMap.isEmpty
-          ? const Center(
-        child: Text(
-          "No movies yet",
-          style: TextStyle(color: Colors.white),
-        ),
-      )
-          : Padding(
+              ? Center(child: Image.asset(AssetsManger.emptyMovieList))
+              : Padding(
         padding: const EdgeInsets.all(12.0),
         child: GridView.builder(
           itemCount: movieMap.length,
