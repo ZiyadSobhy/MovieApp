@@ -23,6 +23,10 @@ import 'package:movie_app/presentation/main_layout/tabs/search/data/data_source/
 import 'package:movie_app/presentation/main_layout/tabs/search/data/repositories/movie_search_repositories_imp/movie_search_repositories_imp.dart';
 import 'package:movie_app/presentation/main_layout/tabs/search/domain/usecases/movie_search_usecase.dart';
 import 'package:movie_app/presentation/main_layout/tabs/search/presentation/viewmodel/search_viewmodel.dart';
+import 'package:movie_app/presentation/movie_details/data/data_source/movie_detail_api_data_source.dart';
+import 'package:movie_app/presentation/movie_details/data/repositories/movie_detail_repositories_imp.dart';
+import 'package:movie_app/presentation/movie_details/domain/use_case/movie_detail_usecase.dart';
+import 'package:movie_app/presentation/movie_details/presentation/viewmodel/movie_detail_viewmodel.dart';
 
 import 'movie_app.dart';
 
@@ -43,7 +47,7 @@ void main() async {
                   ),
                 ),
               ),
-          child: const MovieApp(),
+
         ),
         BlocProvider(
           create:
@@ -81,6 +85,16 @@ void main() async {
                 ProfileUseCase(
                   profileRepositories: ProfileRepositoriesImp(
                     profileRemoteDataSource: ProfileRemoteApiDataSource(),
+                  ),
+                ),
+              ),
+        ),
+        BlocProvider(
+          create:
+              (context) => MovieDetailCubit(
+                MovieDetailUseCase(
+                  movieDetailRepositories: MovieDetailRepositoriesImp(
+                    movieDetailDataSource: MovieDetailApiDataSource(),
                   ),
                 ),
               ),

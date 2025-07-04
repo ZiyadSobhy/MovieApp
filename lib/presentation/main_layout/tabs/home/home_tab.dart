@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:movie_app/core/resources/color_manger/color_manger.dart';
-import 'package:movie_app/core/widgets/custom_text_button.dart';
+import 'package:movie_app/core/routes/route_manger.dart';
+import 'package:movie_app/presentation/main_layout/tabs/browse/components/build_elements_of_browse.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/widgets/slider_widget.dart';
-import 'package:movie_app/presentation/main_layout/tabs/widgets/movie_card.dart';
+import 'package:movie_app/core/resources/color_manger/color_manger.dart';
+import 'package:movie_app/core/widgets/custom_text_button.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../browse/browse_tab.dart';
 
@@ -34,10 +35,10 @@ class _HomeTabState extends State<HomeTab> {
           return const Center(child: CircularProgressIndicator());
         } else if (state is MovieLoaded) {
           final movies = state.movies;
-
           return Column(
             children: [
-              SliderWidget(movies: movies),
+              SliderWidget(movies: movies,
+              ),
               Container(
                 color: ColorManager.black,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -78,7 +79,12 @@ class _HomeTabState extends State<HomeTab> {
                     itemCount: movies.length,
                     itemBuilder: (context, index) {
                       final movie = movies[index];
-                      return MovieCard(
+                      return BuildElementOfBrowse(
+                        onTap: (){
+                          Navigator.pushNamed(context, RouteManger.movieDetail,
+                            arguments: movie.id,
+                          );
+                        },
                         image: movie.largeCoverImage,
                         rate: movie.rating.toString(),
                       );
@@ -97,6 +103,7 @@ class _HomeTabState extends State<HomeTab> {
           );
         }
 
+        // الحالة الافتراضية
         return const SizedBox.shrink();
       },
     );

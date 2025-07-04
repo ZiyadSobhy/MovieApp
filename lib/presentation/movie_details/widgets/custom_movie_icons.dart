@@ -12,7 +12,7 @@ class CustomMovieIcons extends StatelessWidget {
   });
 
   final String iconPath;
-  final double about;
+  final num about;
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +24,28 @@ class CustomMovieIcons extends StatelessWidget {
       ),
       width: 130.w,
       height: 47.h,
-      padding: REdgeInsets.symmetric(horizontal: 24),
+      padding: REdgeInsets.symmetric(horizontal: 12),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SvgPicture.asset(iconPath),
-          SizedBox(width: 4.w),
-          Text(
-            "$about",
-            style: GoogleFonts.roboto(
-              fontWeight: FontWeight.bold,
-              fontSize: 24.sp,
-              color: ColorManager.white,
+          SvgPicture.asset(
+            iconPath,
+            width: 20.w,
+            height: 20.h,
+          ),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                about is double ? about.toStringAsFixed(1) : "$about",
+                style: GoogleFonts.roboto(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20.sp,
+                  color: ColorManager.white,
+                ),
+              ),
             ),
           ),
         ],
