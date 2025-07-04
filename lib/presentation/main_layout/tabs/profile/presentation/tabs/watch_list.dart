@@ -4,6 +4,7 @@ import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/presentation/movie_details/presentation/viewmodel/movie_detail_viewmodel.dart';
 
+import '../../../../../../core/resources/assets_manger/assets_manger.dart';
 import '../../../../../../core/resources/constant_manager/constant_manager.dart';
 import '../../../../../movie_details/data/model/MovieDetailResponse.dart';
 
@@ -54,12 +55,7 @@ class _WatchListState extends State<WatchList> {
       backgroundColor: ColorManager.black,
       body:
           movieMap.isEmpty
-              ? const Center(
-                child: Text(
-                  "No movies yet",
-                  style: TextStyle(color: Colors.white),
-                ),
-              )
+              ? Center(child: Image.asset(AssetsManger.emptyMovieList))
               : Padding(
                 padding: const EdgeInsets.all(12.0),
                 child: GridView.builder(

@@ -112,12 +112,16 @@ class _MovieDetailsState extends State<MovieDetails> {
                               );
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
+
                                 const SnackBar(content: Text('Already in watch list')),
                               );
                             }
                             setState(() {});
                           },
-                          icon: SvgPicture.asset(SvgsManger.saveIcon),
+                          icon: !ConstantManager.watchList.contains(
+                              widget.movieId) ? SvgPicture.asset(
+                              SvgsManger.saveIcon) : SvgPicture.asset(
+                              SvgsManger.selectedMovieIcon),
                         ),
                       ),
                       Center(
