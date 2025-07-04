@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/presentation/main_layout/main_layout.dart';
+import 'package:movie_app/presentation/movie_details/movie_details.dart';
 import '../../../presentation/authentication/presentation/forget_password/forget_password.dart';
 import '../../../presentation/authentication/presentation/sign_in/sign_in.dart';
 import '../../../presentation/authentication/presentation/sign_up/sign_up.dart';
@@ -20,6 +21,7 @@ class RouteManger {
   static const String mainLayout = '/mainLayout';
   static const String editProfile = '/editProfile';
   static const String resetPassword = '/resetPassword';
+  static const String movieDetail='/movieDetail';
 
   static Route<dynamic> router(RouteSettings settings) {
     switch (settings.name) {
@@ -40,6 +42,9 @@ class RouteManger {
 
       case mainLayout:
         return MaterialPageRoute(builder: (_) => MainLayout());
+      case movieDetail :
+        return MaterialPageRoute(builder: (_) => MovieDetails());
+
 
       case editProfile:
         final args = settings.arguments;
