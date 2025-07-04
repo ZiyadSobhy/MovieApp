@@ -1,0 +1,292 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:movie_app/core/extension/text_ex.dart';
+import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
+import 'package:movie_app/core/resources/color_manger/color_manger.dart';
+import 'package:movie_app/core/routes/route_manger.dart';
+import 'package:movie_app/core/widgets/custom_elevated_button.dart';
+import 'package:movie_app/core/widgets/custom_text_button.dart';
+import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
+import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/viewmodel/profile_viewmodel.dart';
+import '../../../../../authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
+import '../../data/model/ResposoneFetch.dart';
+
+class EditProfile extends StatefulWidget {
+  final Data userData;
+
+  const EditProfile({super.key, required this.userData});
+
+  @override
+  State<EditProfile> createState() => _EditProfileState();
+}
+
+class _EditProfileState extends State<EditProfile> {
+  late TextEditingController _nameController;
+  late TextEditingController _phoneController;
+
+  List<String> avatar = [
+    AssetsManger.avatar1,
+    AssetsManger.avatar2,
+    AssetsManger.avatar3,
+    AssetsManger.avatar4,
+    AssetsManger.avatar5,
+    AssetsManger.avatar6,
+    AssetsManger.avatar7,
+    AssetsManger.avatar8,
+    AssetsManger.avatar9,
+    AssetsManger.avatar10,
+  ];
+  int selectedAvatarIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: widget.userData.name ?? '');
+    _phoneController = TextEditingController(text: widget.userData.phone ?? '');
+    selectedAvatarIndex = (widget.userData.avaterId ?? 1) - 1;
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: ColorManager.black,
+      appBar: AppBar(
+        title: Text('Pick Avatar'),
+        backgroundColor: ColorManager.black,
+        foregroundColor: ColorManager.yellow,
+        titleTextStyle: GoogleFonts.roboto(
+          fontSize: 16.sp,
+          fontWeight: FontWeight.w700,
+          color: ColorManager.yellow,
+        ),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: ColorManager.yellow),
+          onPressed: () => Navigator.pop(context),
+        ),
+        centerTitle: true,
+      ),
+      body: BlocListener<ProfileCubit, ProfileState>(
+        listener: (context, state) async {
+          if (state is ProfileUpdateSuccess) {
+            Fluttertoast.showToast(
+              msg: state.message,
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.BOTTOM,
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+              fontSize: 16.0,
+            );
+            Navigator.pop(context, true);
+          } else if (state is ProfileDeleteSuccess) {
+            Fluttertoast.showToast(
+              msg: state.message,
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.BOTTOM,
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+              fontSize: 16.0,
+            );
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              RouteManger.signIn,
+                  (route) => false,
+            );
+          } else if (state is ProfileError) {
+            Fluttertoast.showToast(
+              msg: state.message,
+              toastLength: Toast.LENGTH_LONG,
+              gravity: ToastGravity.BOTTOM,
+              backgroundColor: Colors.red,
+              textColor: Colors.white,
+              fontSize: 16.0,
+            );
+          }
+        },
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Padding(
+                    padding: REdgeInsets.all(16.0),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Center(
+                            child: InkWell(
+                              onTap: () => _showImagePickerDialog(context),
+                              child: Image.asset(
+                                avatar[selectedAvatarIndex],
+                                width: 150.w,
+                                height: 150.h,
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 20.h),
+                          CustomTextFormedField(
+                            controller: _nameController,
+                            hintText: 'Enter your name',
+                            obscureText: false,
+                            prefixIcon: Icons.person,
+                          ),
+                          SizedBox(height: 20.h),
+                          CustomTextFormedField(
+                            controller: _phoneController,
+                            hintText: 'Enter your phone',
+                            obscureText: false,
+                            prefixIcon: Icons.phone,
+                          ),
+                          CustomTextButton(
+                            color: ColorManager.white,
+                            text: 'Reset Password',
+                            onPressed: () {
+                              Navigator.pushReplacementNamed(
+                                context,
+                                RouteManger.resetPassword,
+                              );
+                            },
+                          ),
+                          Spacer(),
+                          CustomElevatedButton(
+                            text: 'Delete Account',
+                            onPressed: () async {
+                              final token = await AuthShardPrefsDataSource().getToken();
+                              if (!mounted) return;
+
+                              final confirm = await showDialog<bool>(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  backgroundColor: ColorManager.grey,
+                                  title: Text("Confirm", style: TextStyle(color: ColorManager.white)),
+                                  content: Text("Are you sure you want to delete your account?",
+                                      style: TextStyle(color: ColorManager.white)),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.of(ctx).pop(false),
+                                      child: Text("Cancel", style: TextStyle(color: ColorManager.yellow)),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Navigator.of(ctx).pop(true),
+                                      child: Text("Delete", style: TextStyle(color: Colors.red)),
+                                    ),
+                                  ],
+                                ),
+                              );
+
+                              if (confirm == true) {
+                                context.read<ProfileCubit>().deleteProfile(token);
+                              }
+                            },
+                            backgroundColor: ColorManager.red,
+                            foregroundColor: ColorManager.white,
+                          ),
+                          SizedBox(height: 20.h),
+                          CustomElevatedButton(
+                            text: 'Update',
+                            onPressed: () async {
+                              final name = _nameController.text.trim();
+                              final phone = _phoneController.text.trim();
+                              final avatarId = selectedAvatarIndex + 1;
+
+                              if (name.isEmpty) {
+                                Fluttertoast.showToast(
+                                  msg: "Please enter your name.",
+                                  backgroundColor: Colors.red,
+                                  textColor: Colors.white,
+                                );
+                                return;
+                              }
+
+                              if (!phone.isValidEgyptianPhone) {
+                                Fluttertoast.showToast(
+                                  msg: "Please enter a valid Egyptian phone number starting with +20.",
+                                  backgroundColor: Colors.red,
+                                  textColor: Colors.white,
+                                );
+                                return;
+                              }
+
+                              final token = await AuthShardPrefsDataSource().getToken();
+
+                              context.read<ProfileCubit>().updateProfile(
+                                token: token,
+                                name: name,
+                                phone: phone,
+                                avaterId: avatarId,
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showImagePickerDialog(BuildContext context) async {
+    await showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return Container(
+              color: ColorManager.black,
+              padding: EdgeInsets.all(16.w),
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 16.0.w,
+                  mainAxisSpacing: 16.0.h,
+                ),
+                itemCount: avatar.length,
+                itemBuilder: (context, index) {
+                  final isSelected = selectedAvatarIndex == index;
+                  return InkWell(
+                    onTap: () {
+                      setState(() {
+                        selectedAvatarIndex = index;
+                      });
+                      setModalState(() {});
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: isSelected ? ColorManager.yellow : Colors.transparent,
+                        border: Border.all(
+                          color: ColorManager.yellow,
+                          width: 2.0.w,
+                        ),
+                        borderRadius: BorderRadius.circular(16.0.r),
+                      ),
+                      child: Image.asset(
+                        avatar[index],
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}

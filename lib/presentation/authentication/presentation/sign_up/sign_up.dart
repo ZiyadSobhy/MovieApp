@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
+import 'package:movie_app/presentation/authentication/data/models/RegisterRequest.dart';
+import 'package:movie_app/presentation/authentication/domain/viewmodel/view_model.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 import '../../../../core/resources/color_manger/color_manger.dart';
@@ -18,21 +22,32 @@ class SignUp extends StatefulWidget {
 }
 
 class _SignUpState extends State<SignUp> {
-  final avatars = [
+  final List<String> avatar = [
     AssetsManger.avatar1,
     AssetsManger.avatar2,
     AssetsManger.avatar3,
+    AssetsManger.avatar4,
+    AssetsManger.avatar5,
+    AssetsManger.avatar6,
+    AssetsManger.avatar7,
+    AssetsManger.avatar8,
+    AssetsManger.avatar9,
+    AssetsManger.avatar10,
   ];
+
+  int selectedAvatarIndex = 0;
+
   late TextEditingController _nameController;
   late TextEditingController _emailController;
   late TextEditingController _passwordController;
   late TextEditingController _confirmPasswordController;
   late TextEditingController _phoneController;
+
   bool _obscureText = true;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _nameController = TextEditingController();
     _emailController = TextEditingController();
@@ -43,19 +58,19 @@ class _SignUpState extends State<SignUp> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     _phoneController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text(
           'Register',
           style: GoogleFonts.roboto(
@@ -68,170 +83,232 @@ class _SignUpState extends State<SignUp> {
         backgroundColor: ColorManager.black,
       ),
       backgroundColor: ColorManager.black,
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: REdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: BlocConsumer<AuthCubit, AuthState>(
+        listener: (context, state) {
+          if (state is RegisterSuccess) {
+            Fluttertoast.showToast(
+              msg: 'Account created successfully',
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+            );
+            Navigator.pushNamed(context, RouteManger.signIn);
+          } else if (state is RegisterFailure) {
+            Fluttertoast.showToast(
+              msg: state.error,
+              backgroundColor: Colors.red,
+              textColor: Colors.white,
+            );
+          }
+        },
+        builder: (context, state) {
+          bool isLoading = state is AuthLoading;
+
+          return Stack(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  buildAvatar(AssetsManger.avatar1),
-                  buildAvatar(AssetsManger.avatar2),
-                  buildAvatar(AssetsManger.avatar3),
-                ],
-              ),
-              SizedBox(height: 20.h),
-              CustomTextFormedField(
-                hintText: 'Name',
-                obscureText: false,
-                prefixIcon: Icons.person_rounded,
-                controller: _nameController,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter your name';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 20.h),
-              CustomTextFormedField(
-                hintText: 'Email',
-                obscureText: false,
-                prefixIcon: Icons.email_rounded,
-                controller: _emailController,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter your email';
-                  }
-                  if (!value.isValidEmail) {
-                    return 'Please enter a valid email address';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 20.h),
-              CustomTextFormedField(
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter your password';
-                  }
-                  if (value.length < 6) {
-                    return 'Password must be at least 6 characters';
-                  }
-                  if (!value.isValidPassword) {
-                    return 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character';
-                  }
-                  // Add more validation if needed
-                  return null;
-                },
-                hintText: 'Password',
-                obscureText: _obscureText,
-                controller: _passwordController,
-                prefixIcon: Icons.lock_rounded,
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscureText
-                        ? Icons.visibility_off_rounded
-                        : Icons.visibility_rounded,
-                    color: Colors.white,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscureText = !_obscureText;
-                    });
-                  },
-                ),
-              ),
-              SizedBox(height: 20.h),
-              CustomTextFormedField(
-                hintText: 'Confirm Password',
-                obscureText: _obscureText,
-                controller: _confirmPasswordController,
-                prefixIcon: Icons.lock_rounded,
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscureText
-                        ? Icons.visibility_off_rounded
-                        : Icons.visibility_rounded,
-                    color: Colors.white,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscureText = !_obscureText;
-                    });
-                  },
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please confirm your password';
-                  }
-                  if (value != _passwordController.text) {
-                    return 'Passwords do not match';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 20.h),
-              CustomTextFormedField(
-                hintText: 'Phone Number',
-                obscureText: false,
-                prefixIcon: Icons.phone_rounded,
-                controller: _phoneController,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter your phone number';
-                  }
-                  if (!value.isValidEgyptianPhone()) {
-                    return 'Please enter a valid Egyptian phone number';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 20.h),
-              CustomElevatedButton(
-                onPressed: () {
-                  Navigator.pushNamed(context, RouteManger.signIn);
-                },
-                text: 'create account',
-              ),
-              SizedBox(height: 20.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Already have an account ?',
-                    style: TextStyle(
-                      color: ColorManager.white,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w400,
+              SingleChildScrollView(
+                child: Padding(
+                  padding: REdgeInsets.all(16.0),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+
+                        SizedBox(
+                          height: 90.h,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: avatar.length,
+                            separatorBuilder: (_, __) => SizedBox(width: 10.w),
+                            itemBuilder: (context, index) {
+                              final isSelected = selectedAvatarIndex == index;
+                              return GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    selectedAvatarIndex = index;
+                                  });
+                                },
+                                child: Container(
+                                  width: 70.w,
+                                  height: 70.h,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: isSelected ? ColorManager.yellow : Colors.transparent,
+                                      width: 2,
+                                    ),
+                                    borderRadius: BorderRadius.circular(12.r),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(12.r),
+                                    child: Image.asset(
+                                      avatar[index],
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        SizedBox(height: 20.h),
+
+                        CustomTextFormedField(
+                          hintText: 'Name',
+                          obscureText: false,
+                          prefixIcon: Icons.person_rounded,
+                          controller: _nameController,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your name';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 20.h),
+                        CustomTextFormedField(
+                          hintText: 'Email',
+                          obscureText: false,
+                          prefixIcon: Icons.email_rounded,
+                          controller: _emailController,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your email';
+                            }
+                            if (!value.isValidEmail) {
+                              return 'Please enter a valid email address';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 20.h),
+                        CustomTextFormedField(
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your password';
+                            }
+                            if (value.length < 6) {
+                              return 'Password must be at least 6 characters';
+                            }
+                            if (!value.isValidPassword) {
+                              return 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character';
+                            }
+                            return null;
+                          },
+                          hintText: 'Password',
+                          obscureText: _obscureText,
+                          controller: _passwordController,
+                          prefixIcon: Icons.lock_rounded,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureText ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                              color: Colors.white,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscureText = !_obscureText;
+                              });
+                            },
+                          ),
+                        ),
+                        SizedBox(height: 20.h),
+                        CustomTextFormedField(
+                          hintText: 'Confirm Password',
+                          obscureText: _obscureText,
+                          controller: _confirmPasswordController,
+                          prefixIcon: Icons.lock_rounded,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureText ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                              color: Colors.white,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscureText = !_obscureText;
+                              });
+                            },
+                          ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please confirm your password';
+                            }
+                            if (value != _passwordController.text) {
+                              return 'Passwords do not match';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 20.h),
+                        CustomTextFormedField(
+                          hintText: 'Phone Number',
+                          obscureText: false,
+                          prefixIcon: Icons.phone_rounded,
+                          controller: _phoneController,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your phone number';
+                            }
+                            if (!value.isValidEgyptianPhone) {
+                              return 'Please enter a valid Egyptian phone number';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 20.h),
+                        CustomElevatedButton(
+                          onPressed: () => _register(context),
+                          text: 'Create Account',
+                        ),
+                        SizedBox(height: 20.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Already have an account ?',
+                              style: TextStyle(
+                                color: ColorManager.white,
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            CustomTextButton(
+                              text: 'Login',
+                              onPressed: () {
+                                Navigator.pushNamed(context, RouteManger.signIn);
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  CustomTextButton(
-                    text: 'Login',
-                    onPressed: () {
-                      Navigator.pushNamed(context, RouteManger.signIn);
-                    },
-                  ),
-                ],
+                ),
               ),
+
+              if (isLoading)
+                Container(
+                  color: Colors.black.withOpacity(0.5),
+                  child: Center(
+                    child: CircularProgressIndicator(color: ColorManager.yellow),
+                  ),
+                ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
 
-  Widget buildAvatar(String imagePath, {double size = 60}) {
-    return GestureDetector(
-      onTap: () {
-        // Handle avatar tap
-      },
-      child: CircleAvatar(
-        radius: size / 2,
+  void _register(BuildContext context) {
+    if (!_formKey.currentState!.validate()) return;
 
-        backgroundImage: AssetImage(imagePath),
+    BlocProvider.of<AuthCubit>(context).registerUser(
+      RegisterRequest(
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+        confirmPassword: _confirmPasswordController.text.trim(),
+        name: _nameController.text.trim(),
+        phone: _phoneController.text.trim(),
+        avaterId: selectedAvatarIndex + 1,
       ),
     );
   }

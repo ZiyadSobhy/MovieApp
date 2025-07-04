@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../../core/resources/color_manger/color_manger.dart';
+import '../../../../../../core/resources/color_manger/color_manger.dart';
+
 
 class BuildStatColumn extends StatelessWidget {
   const BuildStatColumn({super.key, required this.label, required this.value});

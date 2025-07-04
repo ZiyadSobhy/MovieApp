@@ -7,26 +7,26 @@ import 'package:movie_app/core/routes/route_manger.dart';
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 
 class MovieCard extends StatelessWidget {
-  MovieCard(
-      {super.key, required this.index, this.isCarousel = false, this.rate, this.imagePath});
+  MovieCard({
+    super.key,
+    this.isCarousel = false,
+    required this.rate,
+    required this.image,
+  });
 
-  static List<String> moviePaths = [
-    AssetsManger.carsFightMovieCard,
-    AssetsManger.war1917MovieCard,
-    AssetsManger.captainAmericaMovieCard,
-    AssetsManger.doctorWhoMovieCard,
-    AssetsManger.blackWidowMovieCard,
-    AssetsManger.theDarkNightMovieCard,
-  ];
-  final int index;
-  final int? rate;
-  final String? imagePath;
+  final String rate;
+  final String image;
   bool isCarousel;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, RouteManger.movieDetails);
+        Navigator.pushNamed(
+          context,
+          RouteManger.movieDetails,
+          arguments: image,
+        );
       },
       child: Stack(
         children: [
@@ -37,7 +37,9 @@ class MovieCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               image: DecorationImage(
-                  image: AssetImage(moviePaths[index]), fit: BoxFit.cover),
+                image: NetworkImage(image),
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           Positioned(
@@ -54,11 +56,11 @@ class MovieCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Text(
-                    "7.7",
+                    rate,
                     style: GoogleFonts.roboto(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                        color: ColorManager.white
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      color: ColorManager.white,
                     ),
                   ),
                   SizedBox(

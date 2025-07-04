@@ -2,11 +2,13 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
+import 'package:movie_app/presentation/main_layout/tabs/widgets/movie_card.dart';
 
-import '../../widgets/movie_card.dart';
+import '../../browse/data/model/ResponseOfMovie.dart';
 
 class SliderWidget extends StatefulWidget {
-  const SliderWidget({super.key});
+  const SliderWidget({super.key, required this.movies});
+  final List<MovieDM> movies;
 
   @override
   State<SliderWidget> createState() => _SliderWidgetState();
@@ -20,22 +22,24 @@ class _SliderWidgetState extends State<SliderWidget> {
     return Stack(
       children: [
         Positioned.fill(
-          child: Image.asset(
-            MovieCard.moviePaths[_currentIndex],
+          child: Image.network(
+            widget.movies[_currentIndex].largeCoverImage,
+
             fit: BoxFit.cover,
           ),
         ),
         Positioned.fill(
-          child: Image.asset(AssetsManger.gradiant, fit: BoxFit.cover),
+          child: Image.network( widget.movies[_currentIndex].largeCoverImage, fit: BoxFit.cover),
         ),
         Column(
           children: [
             Image.asset(AssetsManger.availableNowCard),
             CarouselSlider(
-              items: List.generate(
-                6,
-                (index) => MovieCard(index: index, isCarousel: true),
-              ),
+              items: List.generate(6, (index) =>
+                  MovieCard(
+                image: widget.movies[_currentIndex].largeCoverImage,
+                rate: widget.movies[_currentIndex].rating.toString(),
+              )),
               options: CarouselOptions(
                 height: 348.h,
                 enlargeCenterPage: true,

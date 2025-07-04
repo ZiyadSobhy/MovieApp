@@ -11,13 +11,16 @@ import 'package:movie_app/presentation/movie_details/widgets/custom_text_title.d
 import 'package:movie_app/presentation/movie_details/widgets/screen_shot_container.dart';
 
 import '../../core/resources/assets_manger/assets_manger.dart';
-import '../main_layout/tabs/browse/components/browse_widget.dart';
+import '../main_layout/tabs/widgets/custom_row_cards.dart';
 
 class MovieDetails extends StatelessWidget {
-  const MovieDetails({super.key});
+  MovieDetails({super.key});
+
+  late final String image;
 
   @override
   Widget build(BuildContext context) {
+    image = ModalRoute.of(context)?.settings.arguments as String;
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -29,10 +32,7 @@ class MovieDetails extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image(
-                    image: AssetImage(AssetsManger.doctorStrangeMovieCard),
-                    fit: BoxFit.cover,
-                  ),
+                  Image(image: NetworkImage(image), fit: BoxFit.cover),
                   Image(
                     image: AssetImage(AssetsManger.gradiant2),
                     fit: BoxFit.cover,
