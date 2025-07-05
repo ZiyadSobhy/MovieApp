@@ -28,7 +28,6 @@
   "account_created_successfully": "Account created successfully",
   "name": "Name",
   "please_enter_your_name": "Please enter your name",
-
   "please_enter_your_email": "Please enter your email",
   "please_enter_valid_email": "Please enter a valid email address",
   "please_enter_password": "Please enter your password",
@@ -40,7 +39,6 @@
   "phone_number": "Phone Number",
   "please_enter_phone_number": "Please enter your phone number",
   "invalid_egyptian_phone_number": "Please enter a valid Egyptian phone number",
-
   "already_have_account": "Already have an account ?",
   "forget_password": "Forget Password",
   "verify_email": "Verify Email",
@@ -96,7 +94,8 @@
   "onboardCreateWatchlistDesc": "Save movies to your watchlist to keep track of what you want to watch next. Enjoy films in various qualities and genres.",
   "onboardRateReview": "Rate, Review, and Learn",
   "onboardRateReviewDesc": "Share your thoughts on the movies you’ve watched. Dive deep into film details and help others discover great movies with your reviews.",
-  "onboardStartWatching": "Start Watching Now"
-
-
+  "onboardStartWatching": "Start Watching Now",
+  "confirmLogout": "Confirm Logout",
+  "areYouSure": "Are you sure you want to log out?",
+  "logout": "Logout"
 }
