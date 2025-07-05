@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
@@ -40,12 +41,12 @@ class _MovieDetailsState extends State<MovieDetails> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: ColorManager.black,
       body: BlocBuilder<MovieDetailCubit, MovieDetailState>(
         builder: (context, state) {
-          log('MovieDetailState: $state');
-
           if (state is MovieDetailLoading) {
             return const Center(child: CircularProgressIndicator());
           }
@@ -61,20 +62,22 @@ class _MovieDetailsState extends State<MovieDetails> {
 
           if (state is MovieDetailFullLoaded) {
             final movie = state.movieDetail.data?.movie;
+            log('DescriptionIntro: ${movie?.descriptionIntro}');
+
             final suggestions = state.suggestions.data?.movies ?? [];
 
             if (movie == null) {
-              return const Center(
+              return Center(
                 child: Text(
-                  'No movie data available.',
-                  style: TextStyle(color: Colors.white),
+                  loc.noMovieData,
+                  style: const TextStyle(color: Colors.white),
                 ),
               );
             }
 
             return SingleChildScrollView(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(
                     width: double.infinity,
@@ -104,11 +107,11 @@ class _MovieDetailsState extends State<MovieDetails> {
                                 ConstantManager.watchList.add(widget.movieId);
                                 await ConstantManager.saveWatchList();
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Added to watch list')),
+                                  SnackBar(content: Text(loc.addedToWatchList)),
                                 );
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Already in watch list')),
+                                  SnackBar(content: Text(loc.alreadyInWatchList)),
                                 );
                               }
                               setState(() {});
@@ -124,14 +127,14 @@ class _MovieDetailsState extends State<MovieDetails> {
                               final url = movie.url;
                               if (url == null || url.isEmpty) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('No video URL available')),
+                                  SnackBar(content: Text(loc.noVideoUrl)),
                                 );
                                 return;
                               }
                               final uri = Uri.tryParse(url);
                               if (uri == null) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Invalid movie URL')),
+                                  SnackBar(content: Text(loc.invalidMovieUrl)),
                                 );
                                 return;
                               }
@@ -139,7 +142,7 @@ class _MovieDetailsState extends State<MovieDetails> {
                                 await launchUrl(uri, mode: LaunchMode.externalApplication);
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Cannot launch this movie URL')),
+                                  SnackBar(content: Text(loc.cannotLaunchMovieUrl)),
                                 );
                               }
                               if (!ConstantManager.historyList.contains(widget.movieId)) {
@@ -183,19 +186,19 @@ class _MovieDetailsState extends State<MovieDetails> {
                     ),
                   ),
                   CustomElevatedButton(
-                    text: "Watch",
+                    text: loc.watch,
                     onPressed: () async {
                       final url = movie.url;
                       if (url == null || url.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('No video URL available')),
+                          SnackBar(content: Text(loc.noVideoUrl)),
                         );
                         return;
                       }
                       final uri = Uri.tryParse(url);
                       if (uri == null) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Invalid movie URL')),
+                          SnackBar(content: Text(loc.invalidMovieUrl)),
                         );
                         return;
                       }
@@ -203,7 +206,7 @@ class _MovieDetailsState extends State<MovieDetails> {
                         await launchUrl(uri, mode: LaunchMode.externalApplication);
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Cannot launch this movie URL')),
+                          SnackBar(content: Text(loc.cannotLaunchMovieUrl)),
                         );
                       }
                       if (!ConstantManager.historyList.contains(widget.movieId)) {
@@ -231,14 +234,14 @@ class _MovieDetailsState extends State<MovieDetails> {
                       ),
                     ],
                   ),
-                  CustomTextTitle(text: "Screen Shots"),
+                  CustomTextTitle(text: loc.screenShots),
                   if (movie.largeScreenshotImage1 != null)
                     ScreenShotContainer(imagePath: movie.largeScreenshotImage1!),
                   if (movie.largeScreenshotImage2 != null)
                     ScreenShotContainer(imagePath: movie.largeScreenshotImage2!),
                   if (movie.largeScreenshotImage3 != null)
                     ScreenShotContainer(imagePath: movie.largeScreenshotImage3!),
-                  CustomTextTitle(text: "Similar"),
+                  CustomTextTitle(text: loc.similar),
                   if (suggestions.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -266,28 +269,16 @@ class _MovieDetailsState extends State<MovieDetails> {
                         },
                       ),
                     ),
-                  CustomTextTitle(text: "Summary"),
-                  Padding(
-                    padding: REdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    child: Text(
-                      movie.descriptionIntro ?? 'No description available',
-                      style: GoogleFonts.roboto(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.normal,
-                        color: ColorManager.white,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                  CustomTextTitle(text: "Genres"),
+
+
+                  CustomTextTitle(text: loc.genres),
                   Wrap(
                     spacing: 8.w,
                     runSpacing: 8.h,
-                    children: movie.genres?.map((g) =>
-                        CustomGenres(text: g, onTap: () {})).toList() ?? [],
+                    children: movie.genres?.map((g) => CustomGenres(text: g, onTap: () {})).toList() ?? [],
                   ),
                   if (movie.cast != null && movie.cast!.isNotEmpty) ...[
-                    CustomTextTitle(text: "Cast"),
+                    CustomTextTitle(text: loc.cast),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: GridView.builder(
@@ -305,7 +296,7 @@ class _MovieDetailsState extends State<MovieDetails> {
                           return CastContainer(
                             imagePath: actor.urlSmallImage ?? '',
                             castName: actor.name ?? 'N/A',
-                            castCharacter: actor.characterName ?? 'No Info',
+                            castCharacter: actor.characterName ?? loc.noInfo,
                           );
                         },
                       ),

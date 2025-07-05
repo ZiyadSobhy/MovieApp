@@ -30,6 +30,9 @@ class AssetsManger {
   static const String cast2 = "$base/CAST2.png";
   static const String cast3 = "$base/CAST3.png";
   static const String cast4 = "$base/CAST4.png";
+  static const String en = "$base/en.png";
+  static const String ar = "$base/ar.png";
+
 
   static const String movieScreenShot1 = "$base/large-screenshot1.png";
   static const String movieScreenShot2 = "$base/large-screenshot2.png";

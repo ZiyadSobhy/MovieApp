@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 import 'package:movie_app/presentation/authentication/data/models/RegisterRequest.dart';
 import 'package:movie_app/presentation/authentication/domain/viewmodel/view_model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 import '../../../../core/resources/color_manger/color_manger.dart';
@@ -68,11 +69,13 @@ class _SignUpState extends State<SignUp> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
-          'Register',
+          locale.register,
           style: GoogleFonts.roboto(
             fontSize: 20.sp,
             fontWeight: FontWeight.w400,
@@ -87,7 +90,7 @@ class _SignUpState extends State<SignUp> {
         listener: (context, state) {
           if (state is RegisterSuccess) {
             Fluttertoast.showToast(
-              msg: 'Account created successfully',
+              msg: locale.account_created_successfully,
               backgroundColor: Colors.green,
               textColor: Colors.white,
             );
@@ -113,7 +116,6 @@ class _SignUpState extends State<SignUp> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-
                         SizedBox(
                           height: 90.h,
                           child: ListView.separated(
@@ -152,49 +154,42 @@ class _SignUpState extends State<SignUp> {
                         ),
                         SizedBox(height: 20.h),
 
+                        // Name
                         CustomTextFormedField(
-                          hintText: 'Name',
+                          hintText: locale.name,
                           obscureText: false,
                           prefixIcon: Icons.person_rounded,
                           controller: _nameController,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter your name';
+                              return locale.please_enter_your_name;
                             }
                             return null;
                           },
                         ),
                         SizedBox(height: 20.h),
+
+                        // Email
                         CustomTextFormedField(
-                          hintText: 'Email',
+                          hintText: locale.email,
                           obscureText: false,
                           prefixIcon: Icons.email_rounded,
                           controller: _emailController,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter your email';
+                              return locale.please_enter_your_email;
                             }
                             if (!value.isValidEmail) {
-                              return 'Please enter a valid email address';
+                              return locale.please_enter_valid_email;
                             }
                             return null;
                           },
                         ),
                         SizedBox(height: 20.h),
+
+                        // Password
                         CustomTextFormedField(
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter your password';
-                            }
-                            if (value.length < 6) {
-                              return 'Password must be at least 6 characters';
-                            }
-                            if (!value.isValidPassword) {
-                              return 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character';
-                            }
-                            return null;
-                          },
-                          hintText: 'Password',
+                          hintText: locale.password,
                           obscureText: _obscureText,
                           controller: _passwordController,
                           prefixIcon: Icons.lock_rounded,
@@ -209,10 +204,24 @@ class _SignUpState extends State<SignUp> {
                               });
                             },
                           ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return locale.please_enter_password;
+                            }
+                            if (value.length < 6) {
+                              return locale.password_min_length;
+                            }
+                            if (!value.isValidPassword) {
+                              return locale.password_complexity;
+                            }
+                            return null;
+                          },
                         ),
                         SizedBox(height: 20.h),
+
+                        // Confirm Password
                         CustomTextFormedField(
-                          hintText: 'Confirm Password',
+                          hintText: locale.confirm_password,
                           obscureText: _obscureText,
                           controller: _confirmPasswordController,
                           prefixIcon: Icons.lock_rounded,
@@ -229,41 +238,47 @@ class _SignUpState extends State<SignUp> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please confirm your password';
+                              return locale.please_confirm_password;
                             }
                             if (value != _passwordController.text) {
-                              return 'Passwords do not match';
+                              return locale.passwords_do_not_match;
                             }
                             return null;
                           },
                         ),
                         SizedBox(height: 20.h),
+
+                        // Phone Number
                         CustomTextFormedField(
-                          hintText: 'Phone Number',
+                          hintText: locale.phone_number,
                           obscureText: false,
                           prefixIcon: Icons.phone_rounded,
                           controller: _phoneController,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter your phone number';
+                              return locale.please_enter_phone_number;
                             }
                             if (!value.isValidEgyptianPhone) {
-                              return 'Please enter a valid Egyptian phone number';
+                              return locale.invalid_egyptian_phone_number;
                             }
                             return null;
                           },
                         ),
                         SizedBox(height: 20.h),
+
+                        // Create Account Button
                         CustomElevatedButton(
                           onPressed: () => _register(context),
-                          text: 'Create Account',
+                          text: locale.create_account,
                         ),
                         SizedBox(height: 20.h),
+
+                        // Already have an account
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Already have an account ?',
+                              locale.already_have_account,
                               style: TextStyle(
                                 color: ColorManager.white,
                                 fontSize: 16.sp,
@@ -271,7 +286,7 @@ class _SignUpState extends State<SignUp> {
                               ),
                             ),
                             CustomTextButton(
-                              text: 'Login',
+                              text: locale.login,
                               onPressed: () {
                                 Navigator.pushNamed(context, RouteManger.signIn);
                               },

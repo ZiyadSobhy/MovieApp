@@ -6,6 +6,7 @@ import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_text_button.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/presentation/viewmodel/movie_action_viewmodel.dart';
 import 'package:movie_app/presentation/main_layout/tabs/home/widgets/slider_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../browse/browse_tab.dart';
 import '../widgets/movie_card.dart';
@@ -37,15 +38,14 @@ class _HomeTabState extends State<HomeTab> {
           final movies = state.movies;
           return Column(
             children: [
-              SliderWidget(movies: movies,
-              ),
+              SliderWidget(movies: movies),
               Container(
                 color: ColorManager.black,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(
                   children: [
                     Text(
-                      "Action",
+                      AppLocalizations.of(context)!.action, // ← "Action"
                       style: GoogleFonts.roboto(
                         fontWeight: FontWeight.normal,
                         fontSize: 20,
@@ -54,7 +54,7 @@ class _HomeTabState extends State<HomeTab> {
                     ),
                     const Spacer(),
                     CustomTextButton(
-                      text: "See More",
+                      text: AppLocalizations.of(context)!.see_more, // ← "See More"
                       icon: Icons.arrow_forward,
                       onPressed: () {
                         Navigator.push(
@@ -62,7 +62,6 @@ class _HomeTabState extends State<HomeTab> {
                           MaterialPageRoute(
                             builder: (_) => BrowseTab(
                               initialGenre: "Action",
-
                             ),
                           ),
                         );
@@ -81,8 +80,10 @@ class _HomeTabState extends State<HomeTab> {
                     itemBuilder: (context, index) {
                       final movie = movies[index];
                       return MovieCard(
-                        onTap: (){
-                          Navigator.pushNamed(context, RouteManger.movieDetail,
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            RouteManger.movieDetail,
                             arguments: movie.id,
                           );
                         },
@@ -104,7 +105,6 @@ class _HomeTabState extends State<HomeTab> {
           );
         }
 
-        // الحالة الافتراضية
         return const SizedBox.shrink();
       },
     );

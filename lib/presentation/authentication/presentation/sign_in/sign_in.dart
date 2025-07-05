@@ -1,3 +1,4 @@
+import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 import 'package:movie_app/presentation/authentication/data/models/LoginRequest.dart';
 import 'package:movie_app/presentation/authentication/domain/viewmodel/view_model.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
 import '../../../../core/resources/color_manger/color_manger.dart';
@@ -13,6 +15,8 @@ import '../../../../core/widgets/custom_elevated_button.dart';
 import '../../../../core/widgets/custom_text_button.dart';
 import '../../../../core/widgets/custom_text_formed_field.dart';
 import '../../../../core/widgets/sign_with_google_button.dart';
+import '../../../../provider/config_provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SignIn extends StatefulWidget {
   const SignIn({super.key});
@@ -43,6 +47,7 @@ class _SignInState extends State<SignIn> {
 
   @override
   Widget build(BuildContext context) {
+    var configProvider = Provider.of<ConfigProvider>(context);
     return Scaffold(
       backgroundColor: ColorManager.black,
       body: SafeArea(
@@ -50,7 +55,7 @@ class _SignInState extends State<SignIn> {
           listener: (context, state) {
             if (state is AuthLoading) {
               Fluttertoast.showToast(
-                msg: "Loading...",
+                msg: AppLocalizations.of(context)!.loading,
                 toastLength: Toast.LENGTH_SHORT,
                 gravity: ToastGravity.BOTTOM,
                 backgroundColor: Colors.black87,
@@ -58,7 +63,7 @@ class _SignInState extends State<SignIn> {
               );
             } else if (state is LoginSuccess) {
               Fluttertoast.showToast(
-                msg: "Login Successful!",
+                msg:  AppLocalizations.of(context)!.login_success,
                 toastLength: Toast.LENGTH_SHORT,
                 gravity: ToastGravity.BOTTOM,
                 backgroundColor: Colors.green,
@@ -94,14 +99,14 @@ class _SignInState extends State<SignIn> {
                     ),
                     SizedBox(height: 20.h),
                     CustomTextFormedField(
-                      hintText: 'Email',
+                      hintText: AppLocalizations.of(context)!.email,
                       obscureText: false,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter your email';
+                          return AppLocalizations.of(context)!.enter_email;
                         }
                         if (!value.isValidEmail) {
-                          return 'Please enter a valid email address';
+                          return AppLocalizations.of(context)!.invalid_email;
                         }
                         return null;
                       },
@@ -112,17 +117,17 @@ class _SignInState extends State<SignIn> {
                     CustomTextFormedField(
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter your password';
+                          return AppLocalizations.of(context)!.enter_password;
                         }
                         if (value.length < 6) {
-                          return 'Password must be at least 6 characters';
+                          return AppLocalizations.of(context)!.password_min;
                         }
                         if (!value.isValidPassword) {
-                          return 'Password must be at least 8 characters long, contain uppercase, lowercase, digit and special char';
+                          return AppLocalizations.of(context)!.password_strong;
                         }
                         return null;
                       },
-                      hintText: 'Password',
+                      hintText: AppLocalizations.of(context)!.password,
                       obscureText: _obscureText,
                       controller: _passwordController,
                       prefixIcon: Icons.lock_rounded,
@@ -145,7 +150,7 @@ class _SignInState extends State<SignIn> {
                       children: [
                         Spacer(),
                         CustomTextButton(
-                          text: 'Forget Password ?',
+                          text: AppLocalizations.of(context)!.forgot_password,
                           onPressed: () {
                             Navigator.pushNamed(
                               context,
@@ -156,13 +161,13 @@ class _SignInState extends State<SignIn> {
                       ],
                     ),
                     SizedBox(height: 20.h),
-                    CustomElevatedButton(text: 'Login', onPressed: _login),
+                    CustomElevatedButton(text: AppLocalizations.of(context)!.login, onPressed: _login),
                     SizedBox(height: 20.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Don\'t have an account ?',
+                          AppLocalizations.of(context)!.dont_have_account,
                           style: TextStyle(
                             color: ColorManager.white,
                             fontSize: 16.sp,
@@ -170,7 +175,7 @@ class _SignInState extends State<SignIn> {
                           ),
                         ),
                         CustomTextButton(
-                          text: 'Create Account',
+                          text:  AppLocalizations.of(context)!.create_account,
                           onPressed: () {
                             Navigator.pushNamed(context, RouteManger.signUp);
                           },
@@ -191,7 +196,7 @@ class _SignInState extends State<SignIn> {
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8.0.w),
                           child: Text(
-                            'OR',
+                            AppLocalizations.of(context)!.or,
                             style: TextStyle(
                               color: ColorManager.yellow,
                               fontSize: 16.sp,
@@ -211,6 +216,33 @@ class _SignInState extends State<SignIn> {
                     ),
                     SizedBox(height: 20.h),
                     SignWithGoogleButton(onPressed: () {}),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimatedToggleSwitch<String>.rolling(
+                          animationCurve: Curves.easeInOut,
+                          style: ToggleStyle(
+                            backgroundColor: Colors.transparent,
+                            borderColor: ColorManager.yellow,
+                            indicatorColor: ColorManager.yellow,
+                          ),
+                          current: configProvider.currentLanguage,
+                          values: const ['en', 'ar'],
+                          iconOpacity: 0.6,
+                          borderWidth: 1.0,
+                          height: 40,
+                          iconList: [
+                            Image.asset(AssetsManger.en),
+                            Image.asset(AssetsManger.ar),
+                          ],
+                          onChanged: (value) {
+                            configProvider.changeLanguageApp(value);
+                          },
+                        ),
+                      ],
+                    )
+
                   ],
                 ),
               ),

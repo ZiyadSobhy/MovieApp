@@ -17,7 +17,7 @@ class CustomElevatedButton extends StatelessWidget {
   final void Function() onPressed;
   final Color backgroundColor;
   final Color foregroundColor;
-  final Icon ? icon;
+  final Icon? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -27,26 +27,32 @@ class CustomElevatedButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0.r),
         ),
-        padding: EdgeInsets.symmetric(vertical: 12.0.h, horizontal: 24.0.w),
+        padding: EdgeInsets.symmetric(vertical: 12.0.h, horizontal: 8.0.w),
       ),
       onPressed: onPressed,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            text,
-            style: TextStyle(
-              color: foregroundColor,
-              fontSize: 20.0.sp,
-              fontWeight: FontWeight.w400,
+      child: FittedBox(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                text,
+                style: TextStyle(
+                  color: foregroundColor,
+                  fontSize: 16.0.sp,
+                  fontWeight: FontWeight.w500,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ),
-          ),
-          if(icon != null)
-            Padding(
-              padding: EdgeInsets.only(left: 8.0.w),
-              child: icon!,
-            ),
-        ],
+            if (icon != null)
+              Padding(
+                padding: EdgeInsets.only(left: 6.0.w),
+                child: icon!,
+              ),
+          ],
+        ),
       ),
     );
   }

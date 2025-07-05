@@ -9,8 +9,7 @@ class TabDesign extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 50.h,
-      width: 100.w,
+     padding: REdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: isSelected?ColorManager.yellow:ColorManager.transparent,
         borderRadius: BorderRadius.circular(16.r),

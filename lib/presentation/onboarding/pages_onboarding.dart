@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/resources/assets_manger/assets_manger.dart';
 import '../../core/routes/route_manger.dart';
+import '../../provider/config_provider.dart';
 import 'onboarding_screen.dart';
 import 'onbording_model.dart';
 
@@ -10,40 +14,41 @@ class PagesOnboarding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return OnboardingScreen(
       pages: [
         OnboardingModel(
-          title: 'Explore All Genres',
-          description:
-              'Discover movies from every genre, in all available qualities. Find something new and exciting to watch every day.',
+          title: loc.onboardExploreGenres,
+          description: loc.onboardExploreGenresDesc,
           backgroundImage: AssetsManger.onboardingMovie1,
         ),
         OnboardingModel(
-          title: 'Explore All Genres',
-          description:
-              'Discover movies from every genre, in all available qualities. Find something new and exciting to watch every day.',
+          title: loc.onboardExploreGenres,
+          description: loc.onboardExploreGenresDesc,
           backgroundImage: AssetsManger.onboardingMovie2,
         ),
         OnboardingModel(
-          description:
-              'Save movies to your watchlist to keep track of what you want to watch next. Enjoy films in various qualities and genres.',
-          title: 'Create Watchlists',
+          title: loc.onboardCreateWatchlist,
+          description: loc.onboardCreateWatchlistDesc,
           backgroundImage: AssetsManger.onboardingMovie3,
         ),
         OnboardingModel(
-          description:
-              'Share your thoughts on the movies you ve watched. Dive deep into film details and help others discover great movies with your reviews.',
-          title: 'Rate, Review, and Learn',
+          title: loc.onboardRateReview,
+          description: loc.onboardRateReviewDesc,
           backgroundImage: AssetsManger.onboardingMovie4,
         ),
         OnboardingModel(
+          title: loc.onboardStartWatching,
           description: '',
-          title: 'Start Watching Now',
           backgroundImage: AssetsManger.onboardingMovie5,
         ),
       ],
-      onDone: () {
-        Navigator.pushNamed(context, RouteManger.signIn);
+      onDone: () async {
+        final configProvider = Provider.of<ConfigProvider>(context, listen: false);
+        await configProvider.saveBoardingToPrefs(false);
+
+        Navigator.pushReplacementNamed(context, RouteManger.signIn);
       },
     );
   }
