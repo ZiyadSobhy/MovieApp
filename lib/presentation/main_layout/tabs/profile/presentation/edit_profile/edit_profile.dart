@@ -156,21 +156,19 @@ class _EditProfileState extends State<EditProfile> {
                     ),
                     SizedBox(height: 20.h),
 
-                    /// Reset Password
                     CustomTextButton(
                       color: ColorManager.white,
                       text: loc.reset_password,
                       onPressed: () {
-                        Navigator.pushReplacementNamed(
+                        Navigator.pushNamed(
                           context,
                           RouteManger.resetPassword,
                         );
                       },
                     ),
 
-                    SizedBox(height: 20.h),
+                    SizedBox(height: 60.h),
 
-                    /// Language Switch
                     Center(
                       child: Consumer<ConfigProvider>(
                         builder: (context, configProvider, _) {
@@ -198,9 +196,7 @@ class _EditProfileState extends State<EditProfile> {
                       ),
                     ),
 
-                    SizedBox(height: 40.h),
-
-                    /// Delete Account
+                    SizedBox(height: 180.h),
                     CustomElevatedButton(
                       text: loc.delete_account,
                       backgroundColor: ColorManager.red,
@@ -247,7 +243,6 @@ class _EditProfileState extends State<EditProfile> {
 
                     SizedBox(height: 20.h),
 
-                    /// Update Button
                     CustomElevatedButton(
                       text: loc.update,
                       onPressed: () async {
