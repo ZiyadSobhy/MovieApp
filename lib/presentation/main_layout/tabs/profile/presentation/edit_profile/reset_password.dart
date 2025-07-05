@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -8,8 +9,8 @@ import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
 import 'package:movie_app/presentation/authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
+
 import '../../../../../authentication/domain/viewmodel/view_model.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResetPassword extends StatefulWidget {
   const ResetPassword({super.key});
@@ -76,7 +77,6 @@ class _ResetPasswordState extends State<ResetPassword> {
         ),
         backgroundColor: ColorManager.black,
         foregroundColor: ColorManager.yellow,
-        leading: const Icon(Icons.arrow_back, color: ColorManager.yellow),
       ),
       body: SafeArea(
         child: BlocListener<AuthCubit, AuthState>(
