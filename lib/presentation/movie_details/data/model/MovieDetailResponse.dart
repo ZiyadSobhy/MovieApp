@@ -96,9 +96,9 @@ class Movie {
     rating = json['rating'];
     runtime = json['runtime'];
     genres = json['genres'] != null ? json['genres'].cast<String>() : [];
-    likeCount = json['like_count'];
+    likeCount = json['like_count']; //description_intro
     descriptionIntro = json['description_intro'];
-    descriptionFull = json['description_full'];
+    descriptionFull = json['description_full']; // description_full
     ytTrailerCode = json['yt_trailer_code'];
     language = json['language'];
     mpaRating = json['mpa_rating'];

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 
 import '../../core/resources/assets_manger/assets_manger.dart';
 import '../../core/resources/color_manger/color_manger.dart';
 import '../../core/routes/route_manger.dart';
-
 class FirstOnboardingScreen extends StatelessWidget {
   const FirstOnboardingScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,31 +66,14 @@ class FirstOnboardingScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 30),
-                    ElevatedButton(
+                    CustomElevatedButton(
+                      text: 'Get Started',
                       onPressed: () {
                         Navigator.pushNamed(
                           context,
                           RouteManger.pagesOnboarding,
                         );
                       },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: ColorManager.yellow,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 12,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20.0),
-                        ),
-                      ),
-                      child: const Text(
-                        'Get Started',
-                        style: TextStyle(
-                          color: ColorManager.black,
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
                     ),
                   ],
                 ),

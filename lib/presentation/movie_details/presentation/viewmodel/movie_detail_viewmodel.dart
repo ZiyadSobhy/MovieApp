@@ -17,7 +17,7 @@ class MovieDetailCubit extends Cubit<MovieDetailState> {
     emit(MovieDetailLoading());
 
     try {
-      // تحميل كل البيانات دفعة واحدة
+
       _movieDetail = await movieDetailUseCase.fetchMovieDetails(movieId);
       _suggestions = await movieDetailUseCase.fetchMovieSuggestion(movieId);
       _parentalGuides = await movieDetailUseCase.fetchMovieCast(movieId);

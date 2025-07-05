@@ -13,6 +13,7 @@ import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/viewmodel/profile_viewmodel.dart';
 import '../../../../../authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
 import '../../data/model/ResposoneFetch.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditProfile extends StatefulWidget {
   final Data userData;
@@ -58,10 +59,12 @@ class _EditProfileState extends State<EditProfile> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: ColorManager.black,
       appBar: AppBar(
-        title: Text('Pick Avatar'),
+        title: Text(loc.pick_avatar),
         backgroundColor: ColorManager.black,
         foregroundColor: ColorManager.yellow,
         titleTextStyle: GoogleFonts.roboto(
@@ -80,35 +83,22 @@ class _EditProfileState extends State<EditProfile> {
           if (state is ProfileUpdateSuccess) {
             Fluttertoast.showToast(
               msg: state.message,
-              toastLength: Toast.LENGTH_SHORT,
-              gravity: ToastGravity.BOTTOM,
               backgroundColor: Colors.green,
               textColor: Colors.white,
-              fontSize: 16.0,
             );
             Navigator.pop(context, true);
           } else if (state is ProfileDeleteSuccess) {
             Fluttertoast.showToast(
               msg: state.message,
-              toastLength: Toast.LENGTH_SHORT,
-              gravity: ToastGravity.BOTTOM,
               backgroundColor: Colors.green,
               textColor: Colors.white,
-              fontSize: 16.0,
             );
-            Navigator.pushNamedAndRemoveUntil(
-              context,
-              RouteManger.signIn,
-                  (route) => false,
-            );
+            Navigator.pushNamedAndRemoveUntil(context, RouteManger.signIn, (route) => false);
           } else if (state is ProfileError) {
             Fluttertoast.showToast(
               msg: state.message,
-              toastLength: Toast.LENGTH_LONG,
-              gravity: ToastGravity.BOTTOM,
               backgroundColor: Colors.red,
               textColor: Colors.white,
-              fontSize: 16.0,
             );
           }
         },
@@ -137,30 +127,29 @@ class _EditProfileState extends State<EditProfile> {
                           SizedBox(height: 20.h),
                           CustomTextFormedField(
                             controller: _nameController,
-                            hintText: 'Enter your name',
+                            hintText: loc.enter_name,
                             obscureText: false,
                             prefixIcon: Icons.person,
                           ),
                           SizedBox(height: 20.h),
                           CustomTextFormedField(
                             controller: _phoneController,
-                            hintText: 'Enter your phone',
+                            hintText: loc.enter_phone,
                             obscureText: false,
                             prefixIcon: Icons.phone,
                           ),
                           CustomTextButton(
                             color: ColorManager.white,
-                            text: 'Reset Password',
+                            text: loc.reset_password,
                             onPressed: () {
-                              Navigator.pushReplacementNamed(
-                                context,
-                                RouteManger.resetPassword,
-                              );
+                              Navigator.pushReplacementNamed(context, RouteManger.resetPassword);
                             },
                           ),
-                          Spacer(),
+                          const Spacer(),
                           CustomElevatedButton(
-                            text: 'Delete Account',
+                            text: loc.delete_account,
+                            backgroundColor: ColorManager.red,
+                            foregroundColor: ColorManager.white,
                             onPressed: () async {
                               final token = await AuthShardPrefsDataSource().getToken();
                               if (!mounted) return;
@@ -169,17 +158,16 @@ class _EditProfileState extends State<EditProfile> {
                                 context: context,
                                 builder: (ctx) => AlertDialog(
                                   backgroundColor: ColorManager.grey,
-                                  title: Text("Confirm", style: TextStyle(color: ColorManager.white)),
-                                  content: Text("Are you sure you want to delete your account?",
-                                      style: TextStyle(color: ColorManager.white)),
+                                  title: Text(loc.confirm, style: TextStyle(color: ColorManager.white)),
+                                  content: Text(loc.delete_confirm, style: TextStyle(color: ColorManager.white)),
                                   actions: [
                                     TextButton(
                                       onPressed: () => Navigator.of(ctx).pop(false),
-                                      child: Text("Cancel", style: TextStyle(color: ColorManager.yellow)),
+                                      child: Text(loc.cancel, style: TextStyle(color: ColorManager.yellow)),
                                     ),
                                     TextButton(
                                       onPressed: () => Navigator.of(ctx).pop(true),
-                                      child: Text("Delete", style: TextStyle(color: Colors.red)),
+                                      child: Text(loc.delete, style: const TextStyle(color: Colors.red)),
                                     ),
                                   ],
                                 ),
@@ -189,12 +177,10 @@ class _EditProfileState extends State<EditProfile> {
                                 context.read<ProfileCubit>().deleteProfile(token);
                               }
                             },
-                            backgroundColor: ColorManager.red,
-                            foregroundColor: ColorManager.white,
                           ),
                           SizedBox(height: 20.h),
                           CustomElevatedButton(
-                            text: 'Update',
+                            text: loc.update,
                             onPressed: () async {
                               final name = _nameController.text.trim();
                               final phone = _phoneController.text.trim();
@@ -202,7 +188,7 @@ class _EditProfileState extends State<EditProfile> {
 
                               if (name.isEmpty) {
                                 Fluttertoast.showToast(
-                                  msg: "Please enter your name.",
+                                  msg: loc.please_enter_name,
                                   backgroundColor: Colors.red,
                                   textColor: Colors.white,
                                 );
@@ -211,7 +197,7 @@ class _EditProfileState extends State<EditProfile> {
 
                               if (!phone.isValidEgyptianPhone) {
                                 Fluttertoast.showToast(
-                                  msg: "Please enter a valid Egyptian phone number starting with +20.",
+                                  msg: loc.invalid_egyptian_phone,
                                   backgroundColor: Colors.red,
                                   textColor: Colors.white,
                                 );
@@ -269,16 +255,10 @@ class _EditProfileState extends State<EditProfile> {
                     child: Container(
                       decoration: BoxDecoration(
                         color: isSelected ? ColorManager.yellow : Colors.transparent,
-                        border: Border.all(
-                          color: ColorManager.yellow,
-                          width: 2.0.w,
-                        ),
+                        border: Border.all(color: ColorManager.yellow, width: 2.0.w),
                         borderRadius: BorderRadius.circular(16.0.r),
                       ),
-                      child: Image.asset(
-                        avatar[index],
-                        fit: BoxFit.cover,
-                      ),
+                      child: Image.asset(avatar[index], fit: BoxFit.cover),
                     ),
                   );
                 },
@@ -290,3 +270,32 @@ class _EditProfileState extends State<EditProfile> {
     );
   }
 }
+//  final configProvider = Provider.of<ConfigProvider>(context);
+/*
+
+ Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimatedToggleSwitch<String>.rolling(
+                          animationCurve: Curves.easeInOut,
+                          style: ToggleStyle(
+                            backgroundColor: Colors.transparent,
+                            borderColor: ColorManager.yellow,
+                            indicatorColor: ColorManager.yellow,
+                          ),
+                          current: configProvider.currentLanguage,
+                          values: const ['en', 'ar'],
+                          iconOpacity: 0.6,
+                          borderWidth: 1.0,
+                          height: 40,
+                          iconList: [
+                            Image.asset(AssetsManger.en),
+                            Image.asset(AssetsManger.ar),
+                          ],
+                          onChanged: (value) {
+                            configProvider.changeLanguageApp(value);
+                          },
+                        ),
+                      ],
+                    )
+ */

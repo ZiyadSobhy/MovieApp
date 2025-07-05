@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:movie_app/core/resources/assets_manger/assets_manger.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
 import 'package:movie_app/core/resources/constant_manager/constant_manager.dart';
@@ -23,19 +24,13 @@ class ProfileTab extends StatefulWidget {
 
 class _ProfileTabState extends State<ProfileTab> {
   int selectedIndex = 0;
-  final int _movieWatch= ConstantManager.watchList.length;
-  final int _history=ConstantManager.historyList.length;
+  final int _movieWatch = ConstantManager.watchList.length;
+  final int _history = ConstantManager.historyList.length;
 
   @override
   void initState() {
     super.initState();
     fetchUserProfile();
-  }
-  @override
-  void didChangeDependencies() {
-    // TODO: implement didChangeDependencies
-    super.didChangeDependencies();
-
   }
 
   void fetchUserProfile() async {
@@ -49,6 +44,8 @@ class _ProfileTabState extends State<ProfileTab> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: ColorManager.black,
       body: SafeArea(
@@ -92,7 +89,7 @@ class _ProfileTabState extends State<ProfileTab> {
                               ),
                               SizedBox(height: 8.h),
                               Text(
-                                user.name?.isNotEmpty == true ? user.name! : 'No Name',
+                                user.name?.isNotEmpty == true ? user.name! : loc.noName,
                                 style: GoogleFonts.roboto(
                                   fontSize: 20.sp,
                                   fontWeight: FontWeight.w500,
@@ -103,12 +100,12 @@ class _ProfileTabState extends State<ProfileTab> {
                           );
                         } else if (state is ProfileError) {
                           return Text(
-                            'Error: ${state.message}',
+                            '${loc.error}: ${state.message}',
                             style: TextStyle(color: Colors.red),
                           );
                         } else {
                           return Text(
-                            'Loading...',
+                            loc.loading,
                             style: TextStyle(color: Colors.white),
                           );
                         }
@@ -117,11 +114,14 @@ class _ProfileTabState extends State<ProfileTab> {
                     Expanded(
                       child: BuildStatColumn(
                         value: _movieWatch,
-                        label: 'Movies Watched',
+                        label: loc.moviesWatched,
                       ),
                     ),
                     Expanded(
-                      child: BuildStatColumn(value: _history, label: 'History'),
+                      child: BuildStatColumn(
+                        value: _history,
+                        label: loc.history,
+                      ),
                     ),
                   ],
                 ),
@@ -132,7 +132,7 @@ class _ProfileTabState extends State<ProfileTab> {
                   Expanded(
                     flex: 2,
                     child: CustomElevatedButton(
-                      text: 'Edit Profile',
+                      text: loc.editProfile,
                       onPressed: () async {
                         final state = context.read<ProfileCubit>().state;
                         if (state is ProfileLoaded && state.profile.data != null) {
@@ -154,7 +154,7 @@ class _ProfileTabState extends State<ProfileTab> {
                     child: Padding(
                       padding: REdgeInsets.all(8.0),
                       child: CustomElevatedButton(
-                        text: 'Exit',
+                        text: loc.exit,
                         onPressed: () {
                           Navigator.pushReplacementNamed(context, RouteManger.signIn);
                         },
@@ -181,7 +181,7 @@ class _ProfileTabState extends State<ProfileTab> {
               ),
               SizedBox(height: 20.h),
               Expanded(
-                child: selectedIndex == 0 ? WatchList() : History(),
+                child: selectedIndex == 0 ? const WatchList() : const History(),
               ),
             ],
           ),

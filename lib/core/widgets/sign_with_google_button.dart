@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../resources/assets_manger/assets_manger.dart';
 import '../resources/color_manger/color_manger.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class SignWithGoogleButton extends StatelessWidget {
   const SignWithGoogleButton({super.key, required this.onPressed});
 
@@ -27,7 +27,7 @@ class SignWithGoogleButton extends StatelessWidget {
           SvgPicture.asset(SvgsManger.googleIcon),
           SizedBox(width: 8.0.w),
           Text(
-            'Sign in with Google',
+            AppLocalizations.of(context)!.sign_in_with_google,
             style: TextStyle(
               color: Colors.black,
               fontSize: 16.0.sp,

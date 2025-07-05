@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ProfileTabsSwitcher extends StatelessWidget {
   const ProfileTabsSwitcher({
@@ -14,18 +15,20 @@ class ProfileTabsSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
         _buildTab(
           icon: Icons.list,
-          label: 'Watchlist',
+          label: loc.watchlist,
           isSelected: selectedIndex == 0,
           onTap: () => onTabSelected(0),
         ),
         _buildTab(
           icon: Icons.folder,
-          label: 'History',
+          label: loc.history,
           isSelected: selectedIndex == 1,
           onTap: () => onTabSelected(1),
         ),
@@ -33,7 +36,7 @@ class ProfileTabsSwitcher extends StatelessWidget {
     );
   }
 
-  _buildTab({
+  Widget _buildTab({
     required IconData icon,
     required String label,
     required bool isSelected,

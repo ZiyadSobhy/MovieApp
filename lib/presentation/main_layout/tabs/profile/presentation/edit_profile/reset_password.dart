@@ -5,12 +5,11 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 import 'package:movie_app/core/resources/color_manger/color_manger.dart';
-import 'package:movie_app/core/routes/route_manger.dart';
 import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
 import 'package:movie_app/presentation/authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
-
 import '../../../../../authentication/domain/viewmodel/view_model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResetPassword extends StatefulWidget {
   const ResetPassword({super.key});
@@ -54,7 +53,6 @@ class _ResetPasswordState extends State<ResetPassword> {
       msg: message,
       toastLength: Toast.LENGTH_LONG,
       gravity: ToastGravity.BOTTOM,
-
       backgroundColor: isError ? Colors.red : Colors.green,
       textColor: Colors.white,
       fontSize: 16.0,
@@ -63,12 +61,14 @@ class _ResetPasswordState extends State<ResetPassword> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: ColorManager.black,
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          'Reset Password',
+          loc.reset_password,
           style: GoogleFonts.roboto(
             fontSize: 16.sp,
             fontWeight: FontWeight.w400,
@@ -84,9 +84,9 @@ class _ResetPasswordState extends State<ResetPassword> {
             if (!mounted) return;
 
             if (state is AuthLoading) {
-              _showToast('Loading...', isError: false);
+              _showToast(loc.loading);
             } else if (state is ResetPasswordSuccess) {
-              _showToast(state.response.message ?? 'Password has been reset successfully!');
+              _showToast(state.response.message ?? loc.password_reset_success);
               await Future.delayed(const Duration(seconds: 2));
               if (!mounted) return;
               Navigator.pop(context);
@@ -102,7 +102,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                 children: [
                   CustomTextFormedField(
                     controller: _oldPasswordController,
-                    hintText: 'Enter old password',
+                    hintText: loc.enter_old_password,
                     obscureText: _obscureTextOld,
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -117,13 +117,13 @@ class _ResetPasswordState extends State<ResetPassword> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your old password';
+                        return loc.please_enter_old_password;
                       }
                       if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return loc.password_min_length;
                       }
                       if (!value.isValidPassword) {
-                        return 'Password must contain upper, lower, number, and special char';
+                        return loc.password_requirements;
                       }
                       return null;
                     },
@@ -131,7 +131,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                   SizedBox(height: 20.h),
                   CustomTextFormedField(
                     controller: _newPasswordController,
-                    hintText: 'Enter new password',
+                    hintText: loc.enter_new_password,
                     obscureText: _obscureTextNew,
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -146,23 +146,23 @@ class _ResetPasswordState extends State<ResetPassword> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your new password';
+                        return loc.please_enter_new_password;
                       }
                       if (value == _oldPasswordController.text.trim()) {
-                        return 'New password must be different';
+                        return loc.password_must_be_different;
                       }
                       if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return loc.password_min_length;
                       }
                       if (!value.isValidPassword) {
-                        return 'Password must contain upper, lower, number, and special char';
+                        return loc.password_requirements;
                       }
                       return null;
                     },
                   ),
                   const Spacer(),
                   CustomElevatedButton(
-                    text: 'Reset Password',
+                    text: loc.reset_password,
                     onPressed: _resetPassword,
                   ),
                 ],

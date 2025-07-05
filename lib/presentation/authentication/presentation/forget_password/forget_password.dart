@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:movie_app/core/extension/text_ex.dart';
 
 import '../../../../core/resources/assets_manger/assets_manger.dart';
@@ -20,20 +21,20 @@ class _ForgetPasswordState extends State<ForgetPassword> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _emailController = TextEditingController();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     _emailController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final locale = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: ColorManager.black,
       appBar: AppBar(
@@ -41,7 +42,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
         foregroundColor: ColorManager.yellow,
         centerTitle: true,
         title: Text(
-          'Forget Password',
+          locale.forget_password,
           style: TextStyle(
             color: ColorManager.yellow,
             fontSize: 20.0.sp,
@@ -65,22 +66,29 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                   Image.asset(AssetsManger.forgetPassword),
                   SizedBox(height: 20.h),
                   CustomTextFormedField(
-                    hintText: 'Email',
+                    hintText: locale.email,
                     obscureText: false,
                     prefixIcon: Icons.email_rounded,
                     controller: _emailController,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
+                        return locale.please_enter_your_email;
                       }
                       if (!value.isValidEmail) {
-                        return 'Please enter a valid email';
+                        return locale.please_enter_valid_email;
                       }
                       return null;
                     },
                   ),
                   SizedBox(height: 20.h),
-                  CustomElevatedButton(text: 'Verify Email', onPressed: () {}),
+                  CustomElevatedButton(
+                    text: locale.verify_email,
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        // Trigger verify logic
+                      }
+                    },
+                  ),
                 ],
               ),
             ),

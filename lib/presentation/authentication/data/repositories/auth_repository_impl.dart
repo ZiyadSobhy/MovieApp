@@ -9,7 +9,6 @@ import 'package:movie_app/presentation/authentication/data/models/ResetPasswordR
 import 'package:movie_app/presentation/authentication/data/models/ResetPasswordResponse.dart';
 
 import 'auth_repository.dart';
-
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource authRemoteDataSource;
   final AuthLocalDataStore authLocalDataStore;
