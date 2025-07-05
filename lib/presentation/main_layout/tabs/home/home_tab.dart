@@ -62,6 +62,7 @@ class _HomeTabState extends State<HomeTab> {
                           MaterialPageRoute(
                             builder: (_) => BrowseTab(
                               initialGenre: "Action",
+
                             ),
                           ),
                         );

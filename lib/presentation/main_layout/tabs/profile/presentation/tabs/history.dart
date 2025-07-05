@@ -45,6 +45,7 @@ class _HistoryState extends State<History> {
   void removeFromHistoryList(int id) {
     setState(() {
       ConstantManager.historyList.remove(id);
+
       movieMap.remove(id);
     });
   }
