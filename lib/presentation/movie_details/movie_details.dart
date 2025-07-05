@@ -33,6 +33,7 @@ class _MovieDetailsState extends State<MovieDetails> {
   @override
   void initState() {
     super.initState();
+    ConstantManager.loadFromPrefs();
     final cubit = context.read<MovieDetailCubit>();
     cubit.fetchAllMovieData(widget.movieId);
   }
@@ -61,11 +62,6 @@ class _MovieDetailsState extends State<MovieDetails> {
           if (state is MovieDetailFullLoaded) {
             final movie = state.movieDetail.data?.movie;
             final suggestions = state.suggestions.data?.movies ?? [];
-            log('Intro: ${movie?.descriptionIntro}');
-            log('Full: ${movie?.descriptionFull}');
-            log('tiltle: ${movie?.title}');
-
-            // إذا حابب تستخدم parentalGuides، تقدر تستعمل state.parentalGuides.data?.cast مثلاً
 
             if (movie == null) {
               return const Center(
@@ -80,7 +76,6 @@ class _MovieDetailsState extends State<MovieDetails> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Main Cover Image
                   SizedBox(
                     width: double.infinity,
                     height: 645.h,
@@ -104,9 +99,10 @@ class _MovieDetailsState extends State<MovieDetails> {
                           top: 30.h,
                           right: 22.w,
                           child: IconButton(
-                            onPressed: () {
+                            onPressed: () async {
                               if (!ConstantManager.watchList.contains(widget.movieId)) {
                                 ConstantManager.watchList.add(widget.movieId);
+                                await ConstantManager.saveWatchList();
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(content: Text('Added to watch list')),
                                 );
@@ -148,6 +144,7 @@ class _MovieDetailsState extends State<MovieDetails> {
                               }
                               if (!ConstantManager.historyList.contains(widget.movieId)) {
                                 ConstantManager.historyList.add(widget.movieId);
+                                await ConstantManager.saveHistoryList();
                               }
                               setState(() {});
                             },
@@ -185,8 +182,6 @@ class _MovieDetailsState extends State<MovieDetails> {
                       ],
                     ),
                   ),
-
-                  // Watch Button
                   CustomElevatedButton(
                     text: "Watch",
                     onPressed: () async {
@@ -213,14 +208,13 @@ class _MovieDetailsState extends State<MovieDetails> {
                       }
                       if (!ConstantManager.historyList.contains(widget.movieId)) {
                         ConstantManager.historyList.add(widget.movieId);
+                        await ConstantManager.saveHistoryList();
                       }
                       setState(() {});
                     },
                     backgroundColor: ColorManager.red,
                     foregroundColor: ColorManager.white,
                   ),
-
-                  // Icons Row
                   Row(
                     children: [
                       CustomMovieIcons(
@@ -237,8 +231,6 @@ class _MovieDetailsState extends State<MovieDetails> {
                       ),
                     ],
                   ),
-
-                  // Screenshots
                   CustomTextTitle(text: "Screen Shots"),
                   if (movie.largeScreenshotImage1 != null)
                     ScreenShotContainer(imagePath: movie.largeScreenshotImage1!),
@@ -246,8 +238,6 @@ class _MovieDetailsState extends State<MovieDetails> {
                     ScreenShotContainer(imagePath: movie.largeScreenshotImage2!),
                   if (movie.largeScreenshotImage3 != null)
                     ScreenShotContainer(imagePath: movie.largeScreenshotImage3!),
-
-                  // Similar Movies
                   CustomTextTitle(text: "Similar"),
                   if (suggestions.isNotEmpty)
                     Padding(
@@ -276,8 +266,6 @@ class _MovieDetailsState extends State<MovieDetails> {
                         },
                       ),
                     ),
-
-                  // Summary Text
                   CustomTextTitle(text: "Summary"),
                   Padding(
                     padding: REdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -291,19 +279,13 @@ class _MovieDetailsState extends State<MovieDetails> {
                       textAlign: TextAlign.start,
                     ),
                   ),
-
-                  // Genres
                   CustomTextTitle(text: "Genres"),
                   Wrap(
                     spacing: 8.w,
                     runSpacing: 8.h,
-                    children: movie.genres
-                        ?.map((g) => CustomGenres(text: g, onTap: () {}))
-                        .toList() ??
-                        [],
+                    children: movie.genres?.map((g) =>
+                        CustomGenres(text: g, onTap: () {})).toList() ?? [],
                   ),
-
-                  // Cast
                   if (movie.cast != null && movie.cast!.isNotEmpty) ...[
                     CustomTextTitle(text: "Cast"),
                     Padding(
@@ -340,3 +322,4 @@ class _MovieDetailsState extends State<MovieDetails> {
     );
   }
 }
+

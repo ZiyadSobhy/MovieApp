@@ -11,6 +11,9 @@ import 'package:movie_app/core/widgets/custom_elevated_button.dart';
 import 'package:movie_app/core/widgets/custom_text_button.dart';
 import 'package:movie_app/core/widgets/custom_text_formed_field.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/viewmodel/profile_viewmodel.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../../../../core/resources/constant_manager/constant_manager.dart';
 import '../../../../../authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
 import '../../data/model/ResposoneFetch.dart';
 
@@ -226,6 +229,11 @@ class _EditProfileState extends State<EditProfile> {
                                 phone: phone,
                                 avaterId: avatarId,
                               );
+
+                              final prefs = await SharedPreferences
+                                  .getInstance();
+                              await prefs.setInt('avatar_id', avatarId);
+                              ConstantManager.avatarId = avatarId;
                             },
                           ),
                         ],
@@ -290,3 +298,4 @@ class _EditProfileState extends State<EditProfile> {
     );
   }
 }
+

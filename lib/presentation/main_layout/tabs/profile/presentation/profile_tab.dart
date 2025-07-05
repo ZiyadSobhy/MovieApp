@@ -12,6 +12,8 @@ import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/tab
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/viewmodel/profile_viewmodel.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/widgets/build_stat_column.dart';
 import 'package:movie_app/presentation/main_layout/tabs/profile/presentation/widgets/profile_tabs_switcher.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../../../authentication/data/data_sources/local/auth_shard_prefs_data_source.dart';
 
 class ProfileTab extends StatefulWidget {
@@ -23,19 +25,13 @@ class ProfileTab extends StatefulWidget {
 
 class _ProfileTabState extends State<ProfileTab> {
   int selectedIndex = 0;
-  final int _movieWatch= ConstantManager.watchList.length;
-  final int _history=ConstantManager.historyList.length;
+  int avatarId = ConstantManager.avatarId;
 
   @override
   void initState() {
     super.initState();
     fetchUserProfile();
-  }
-  @override
-  void didChangeDependencies() {
-    // TODO: implement didChangeDependencies
-    super.didChangeDependencies();
-
+    loadAvatarFromPrefs();
   }
 
   void fetchUserProfile() async {
@@ -47,8 +43,34 @@ class _ProfileTabState extends State<ProfileTab> {
     }
   }
 
+  Future<void> loadAvatarFromPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      avatarId = prefs.getInt('avatar_id') ?? 1;
+      ConstantManager.avatarId = avatarId;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final int movieWatchCount = ConstantManager.watchList.length;
+    final int historyCount = ConstantManager.historyList.length;
+
+    final avatarList = [
+      AssetsManger.avatar1,
+      AssetsManger.avatar2,
+      AssetsManger.avatar3,
+      AssetsManger.avatar4,
+      AssetsManger.avatar5,
+      AssetsManger.avatar6,
+      AssetsManger.avatar7,
+      AssetsManger.avatar8,
+      AssetsManger.avatar9,
+      AssetsManger.avatar10,
+    ];
+
+    final avatarPath = avatarList[avatarId.clamp(1, avatarList.length) - 1];
+
     return Scaffold(
       backgroundColor: ColorManager.black,
       body: SafeArea(
@@ -68,21 +90,6 @@ class _ProfileTabState extends State<ProfileTab> {
                           return const CircularProgressIndicator();
                         } else if (state is ProfileLoaded && state.profile.data != null) {
                           final user = state.profile.data!;
-                          final avatarList = [
-                            AssetsManger.avatar1,
-                            AssetsManger.avatar2,
-                            AssetsManger.avatar3,
-                            AssetsManger.avatar4,
-                            AssetsManger.avatar5,
-                            AssetsManger.avatar6,
-                            AssetsManger.avatar7,
-                            AssetsManger.avatar8,
-                            AssetsManger.avatar9,
-                            AssetsManger.avatar10,
-                          ];
-                          final avatarId = (user.avaterId ?? 1).clamp(1, avatarList.length);
-                          final avatarPath = avatarList[avatarId - 1];
-
                           return Column(
                             children: [
                               Image.asset(
@@ -103,7 +110,7 @@ class _ProfileTabState extends State<ProfileTab> {
                           );
                         } else if (state is ProfileError) {
                           return Text(
-                            'Error: ${state.message}',
+                            'Error: \${state.message}',
                             style: TextStyle(color: Colors.red),
                           );
                         } else {
@@ -116,12 +123,15 @@ class _ProfileTabState extends State<ProfileTab> {
                     ),
                     Expanded(
                       child: BuildStatColumn(
-                        value: _movieWatch,
+                        value: movieWatchCount,
                         label: 'Movies Watched',
                       ),
                     ),
                     Expanded(
-                      child: BuildStatColumn(value: _history, label: 'History'),
+                      child: BuildStatColumn(
+                        value: historyCount,
+                        label: 'History',
+                      ),
                     ),
                   ],
                 ),
@@ -144,6 +154,7 @@ class _ProfileTabState extends State<ProfileTab> {
 
                           if (result == true) {
                             fetchUserProfile();
+                            loadAvatarFromPrefs();
                           }
                         }
                       },

@@ -35,7 +35,7 @@ class _MovieAppState extends State<MovieApp> {
           (context, child) => MaterialApp(
             debugShowCheckedModeBanner: false,
             onGenerateRoute: RouteManger.router,
-            initialRoute: RouteManger.signIn,
+            initialRoute: RouteManger.mainLayout,
             themeMode: ThemeMode.light,
             theme: ThemeManager.light,
           ),
